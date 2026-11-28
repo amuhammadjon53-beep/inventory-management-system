@@ -1410,6 +1410,318 @@ body.dark .attention-row {
   75% { transform: translateX(6px); }
 }
  
+/* ===== Product photos ===== */
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  color: #9ca3af;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb svg {
+  width: 20px;
+  height: 20px;
+}
+
+.name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sku-text {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: normal;
+  color: #6b7280;
+}
+
+.photo-picker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.photo-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border: 2px dashed #cccccc;
+  border-radius: 10px;
+  background: #f9fafb;
+  color: #9ca3af;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.photo-preview:hover {
+  border-color: #4f46e5;
+  color: #4f46e5;
+}
+
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-preview svg {
+  width: 28px;
+  height: 28px;
+}
+
+.photo-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: normal;
+}
+
+.small-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background: white;
+  color: #111111;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.small-button:hover {
+  background: #f3f4f6;
+}
+
+.small-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px #e0e7ff;
+}
+
+.modal-box.wide {
+  max-width: 560px;
+}
+
+.details-photo {
+  width: 100%;
+  max-height: 280px;
+  margin-top: 12px;
+  border-radius: 10px;
+  background: #f3f4f6;
+  object-fit: contain;
+}
+
+.details-description {
+  margin: 8px 0 0 0;
+  color: #374151;
+  white-space: pre-wrap;
+}
+
+.details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ===== Stock in / out ===== */
+.stock-in-button,
+.stock-out-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stock-in-button {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.stock-out-button {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.stock-in-button:hover,
+.stock-out-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f3f4f6;
+}
+
+.segment {
+  padding: 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #555555;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.segment.active {
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.segment.active.in { color: #166534; }
+.segment.active.out { color: #9a3412; }
+.segment.active.adjust { color: #1e40af; }
+
+.stock-preview {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 0.95rem;
+}
+
+.stock-preview.bad {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.move-badge {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.8125rem;
+  font-weight: bold;
+}
+
+.move-IN { background: #dcfce7; color: #166534; }
+.move-OUT { background: #ffedd5; color: #9a3412; }
+.move-ADJUST { background: #dbeafe; color: #1e40af; }
+
+.history-list {
+  max-height: 220px;
+  margin: 8px 0 16px 0;
+  overflow-y: auto;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 0.875rem;
+}
+
+.history-row:last-child {
+  border-bottom: none;
+}
+
+.history-meta {
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.plus { color: #166534; font-weight: bold; }
+.minus { color: #9a3412; font-weight: bold; }
+
+.filter-box {
+  width: auto;
+}
+
+/* ===== Dark mode for the new parts ===== */
+body.dark .thumb,
+body.dark .photo-preview,
+body.dark .details-photo,
+body.dark .segmented {
+  background: #2a2a2a;
+  border-color: #444444;
+}
+
+body.dark .small-button,
+body.dark textarea,
+body.dark .segment.active {
+  background: #1c1c1c;
+  color: #e8e8e8;
+  border-color: #444444;
+}
+
+body.dark .segment {
+  color: #aaaaaa;
+}
+
+body.dark .small-button:hover {
+  background: #2a2a2a;
+}
+
+body.dark .details-description {
+  color: #cccccc;
+}
+
+body.dark .history-list,
+body.dark .history-row {
+  border-color: #2a2a2a;
+}
+
+body.dark .stock-preview {
+  background: #2b2f5c;
+  color: #c7d2fe;
+}
+
+body.dark .sku-text,
+body.dark .history-meta {
+  color: #9ca3af;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
@@ -1451,6 +1763,9 @@ body.dark .attention-row {
   </button>
   <button id="navInventory" class="side-link" data-name="Inventory" aria-label="Inventory" onclick="showPage('Inventory')" style="display: none;">
     <i data-lucide="package"></i>
+  </button>
+  <button id="navActivity" class="side-link" data-name="Stock activity" aria-label="Stock activity" onclick="showPage('Activity')" style="display: none;">
+    <i data-lucide="history"></i>
   </button>
   <button id="navReports" class="side-link" data-name="Reports" aria-label="Reports" onclick="showPage('Reports')" style="display: none;">
     <i data-lucide="chart-column"></i>
@@ -1563,7 +1878,28 @@ body.dark .attention-row {
     <div class="toolbar">
       <div class="input-wrap search-wrap">
         <i data-lucide="search"></i>
-        <input type="text" id="searchInput" class="search-box" placeholder="Search by name, category or ID" oninput="showItems()">
+        <input type="text" id="searchInput" class="search-box" placeholder="Search by name, SKU, category or ID" oninput="showItems()">
+      </div>
+      <div class="input-wrap sort-wrap">
+        <i data-lucide="filter"></i>
+        <select id="categoryFilter" class="filter-box" onchange="showItems()" aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option>General</option>
+          <option>Electronics</option>
+          <option>Clothing</option>
+          <option>Supplies</option>
+          <option>Food and Drink</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="input-wrap sort-wrap">
+        <i data-lucide="gauge"></i>
+        <select id="statusFilter" class="filter-box" onchange="showItems()" aria-label="Filter by stock status">
+          <option value="">All stock levels</option>
+          <option value="in">In stock</option>
+          <option value="low">Low stock</option>
+          <option value="out">Out of stock</option>
+        </select>
       </div>
       <div class="sort-row">
         Sort by
@@ -1598,14 +1934,13 @@ body.dark .attention-row {
       <p>Your inventory is empty.</p>
       <button class="big-button" onclick="openModal()"><i data-lucide="plus"></i>Add your first item</button>
     </div>
-    <p id="noResultsMessage" style="display: none;">No items match your search.</p>
+    <p id="noResultsMessage" style="display: none;">No items match your search or filters.</p>
  
     <div id="tableWrap" class="table-wrap" style="display: none;">
       <table>
         <thead>
           <tr>
-            <th>ID</th>
-            <th class="sortable" onclick="sortBy('name')">Name <i data-lucide="arrow-up-down"></i></th>
+            <th class="sortable" onclick="sortBy('name')">Product <i data-lucide="arrow-up-down"></i></th>
             <th>Category</th>
             <th class="sortable" onclick="sortBy('quantity')">Stock <i data-lucide="arrow-up-down"></i></th>
             <th>Status</th>
@@ -1618,6 +1953,59 @@ body.dark .attention-row {
     </div>
   </div>
  
+  <div id="pageActivity" class="page" style="display: none;">
+    <div class="report-head">
+      <h1>Stock activity</h1>
+      <div class="choices">
+        <button class="choice" onclick="openStockModal(null, 'IN')"><i data-lucide="plus"></i>Record movement</button>
+        <button class="choice" onclick="loadActivity(true)"><i data-lucide="rotate-cw"></i>Refresh</button>
+        <button class="choice" onclick="exportActivity()"><i data-lucide="download"></i>Export CSV</button>
+      </div>
+    </div>
+    <p>Every time stock comes in, goes out or is corrected, it is recorded here.</p>
+
+    <div class="stats">
+      <div class="stat"><div id="activityIn" class="stat-number" style="color: #16a34a;">0</div><div class="stat-label"><span class="stat-icon" style="color: #16a34a;"><i data-lucide="arrow-down-to-line"></i></span>Units in</div></div>
+      <div class="stat"><div id="activityOut" class="stat-number" style="color: #ea580c;">0</div><div class="stat-label"><span class="stat-icon" style="color: #ea580c;"><i data-lucide="arrow-up-from-line"></i></span>Units out</div></div>
+      <div class="stat"><div id="activityCount" class="stat-number" style="color: #4f46e5;">0</div><div class="stat-label"><span class="stat-icon" style="color: #4f46e5;"><i data-lucide="list"></i></span>Movements shown</div></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="input-wrap sort-wrap">
+        <i data-lucide="filter"></i>
+        <select id="activityType" class="filter-box" onchange="loadActivity()" aria-label="Filter by movement type">
+          <option value="">All movements</option>
+          <option value="IN">Stock in</option>
+          <option value="OUT">Stock out</option>
+          <option value="ADJUST">Adjustments</option>
+        </select>
+      </div>
+      <div class="input-wrap search-wrap">
+        <i data-lucide="search"></i>
+        <input type="text" id="activitySearch" class="search-box" placeholder="Search by product, reason or note" oninput="showActivity()">
+      </div>
+    </div>
+
+    <div id="activityLoading" style="display: none;">
+      <div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div>
+    </div>
+    <div id="activityError" class="message-box error-box" style="display: none;">
+      <i data-lucide="triangle-alert"></i><span id="activityErrorText"></span>
+    </div>
+    <div id="activityEmpty" class="empty-state" style="display: none;">
+      <p>No stock movements yet. Use <b>Stock in</b> or <b>Stock out</b> on an item to record one.</p>
+    </div>
+
+    <div id="activityTable" class="table-wrap" style="display: none;">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Product</th><th>Type</th><th>Quantity</th><th>Before → After</th><th>Reason</th><th>By</th></tr>
+        </thead>
+        <tbody id="activityRows"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div id="pageDashboard" class="page" style="display: none;">
     <h1>Welcome back<span id="welcomeName"></span></h1>
     <p>Choose where you want to go.</p>
@@ -1631,6 +2019,11 @@ body.dark .attention-row {
         <div class="icon-circle" style="background: #db2777;"><i data-lucide="package"></i></div>
         <h3>Inventory</h3>
         <p>Search, edit and manage every item.</p>
+      </div>
+      <div class="box link-box" onclick="showPage('Activity')">
+        <div class="icon-circle" style="background: #0891b2;"><i data-lucide="history"></i></div>
+        <h3>Stock activity</h3>
+        <p>Record stock in and out, and see the full history.</p>
       </div>
       <div class="box link-box" onclick="showPage('Reports')">
         <div class="icon-circle" style="background: #16a34a;"><i data-lucide="chart-column"></i></div>
@@ -1715,7 +2108,7 @@ body.dark .attention-row {
           <div class="input-wrap"><i data-lucide="mail"></i><input type="email" id="registerEmail" autocomplete="email"></div>
         </label>
         <label>Password
-          <span class="hint">At least 8 characters.</span>
+          <span class="hint">At least 12 characters.</span>
           <div class="input-wrap"><i data-lucide="lock"></i><input type="password" id="registerPassword" class="has-eye" autocomplete="new-password">
             <button type="button" class="eye-button" aria-label="Show or hide password" onclick="togglePassword('registerPassword', this)"><i data-lucide="eye"></i></button>
           </div>
@@ -1809,13 +2202,33 @@ body.dark .attention-row {
 </div>
  
 <div id="modal" class="modal">
-  <div class="modal-box">
+  <div class="modal-box wide">
     <h2 id="modalTitle">Add item</h2>
- 
+
     <form id="productForm" onsubmit="saveItem(event)" oninput="formDirty = true" onchange="formDirty = true" novalidate>
+      <label>
+        Photo <span class="hint">Optional. JPG, PNG or WebP. Large photos are shrunk automatically.</span>
+      </label>
+      <div class="photo-picker">
+        <div id="photoPreview" class="photo-preview" onclick="document.getElementById('photoInput').click()" title="Choose a photo">
+          <i data-lucide="image-plus"></i>
+        </div>
+        <div class="photo-buttons">
+          <button type="button" class="small-button" onclick="document.getElementById('photoInput').click()"><i data-lucide="upload"></i><span id="photoChooseText">Choose photo</span></button>
+          <button type="button" id="photoRemoveButton" class="small-button" style="display: none;" onclick="removePhoto()"><i data-lucide="trash-2"></i>Remove photo</button>
+        </div>
+        <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" style="display: none;" onchange="choosePhoto(this)">
+      </div>
+
       <label>
         Product name
         <div class="input-wrap"><i data-lucide="tag"></i><input type="text" id="nameInput"></div>
+      </label>
+
+      <label>
+        SKU / code
+        <span class="hint">Optional, for example EL-001 or a barcode number.</span>
+        <div class="input-wrap"><i data-lucide="scan-barcode"></i><input type="text" id="skuInput" maxlength="40" style="text-transform: uppercase;"></div>
       </label>
  
       <label>
@@ -1849,7 +2262,13 @@ body.dark .attention-row {
         <span class="hint">The item shows as low stock when its quantity reaches this number or less.</span>
         <div class="input-wrap"><i data-lucide="triangle-alert"></i><input type="text" id="lowInput" inputmode="numeric" oninput="onlyNumbers(this)"></div>
       </label>
- 
+
+      <label>
+        Description
+        <span class="hint">Optional notes, up to 500 characters.</span>
+        <textarea id="descriptionInput" rows="2" maxlength="500"></textarea>
+      </label>
+
       <div id="formError" class="form-error" style="display: none;"></div>
  
       <br>
@@ -1873,11 +2292,64 @@ body.dark .attention-row {
 <div id="toasts"></div>
  
 <div id="detailsModal" class="modal">
-  <div class="modal-box">
+  <div class="modal-box wide">
     <h2 id="detailsName"></h2>
+    <img id="detailsPhoto" class="details-photo" alt="" style="display: none;">
+    <p id="detailsDescription" class="details-description" style="display: none;"></p>
     <dl id="detailsList" class="details-list"></dl>
-    <button type="button" class="edit-button" onclick="editFromDetails()"><i data-lucide="pencil"></i>Edit</button>
-    <button type="button" class="cancel-button" onclick="closeDetails()"><i data-lucide="x"></i>Close</button>
+
+    <b>Recent stock movements</b>
+    <div id="detailsHistory" class="history-list"></div>
+
+    <div class="details-actions">
+      <button type="button" class="stock-in-button" onclick="stockFromDetails('IN')"><i data-lucide="arrow-down-to-line"></i>Stock in</button>
+      <button type="button" class="stock-out-button" onclick="stockFromDetails('OUT')"><i data-lucide="arrow-up-from-line"></i>Stock out</button>
+      <button type="button" class="edit-button" onclick="editFromDetails()"><i data-lucide="pencil"></i>Edit</button>
+      <button type="button" class="cancel-button" onclick="closeDetails()"><i data-lucide="x"></i>Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="stockModal" class="modal">
+  <div class="modal-box">
+    <h2>Record stock movement</h2>
+    <form onsubmit="saveStock(event)" novalidate>
+      <div class="segmented">
+        <button type="button" id="stockType-IN" class="segment in" onclick="setStockType('IN')">Stock in</button>
+        <button type="button" id="stockType-OUT" class="segment out" onclick="setStockType('OUT')">Stock out</button>
+        <button type="button" id="stockType-ADJUST" class="segment adjust" onclick="setStockType('ADJUST')">Adjust</button>
+      </div>
+
+      <label>
+        Product
+        <div class="input-wrap"><i data-lucide="package"></i>
+          <select id="stockProduct" onchange="updateStockPreview()"></select>
+        </div>
+      </label>
+
+      <label>
+        <span id="stockQuantityLabel">Quantity</span>
+        <div class="input-wrap"><i data-lucide="hash"></i><input type="text" id="stockQuantity" inputmode="numeric" oninput="onlyNumbers(this); updateStockPreview()"></div>
+      </label>
+
+      <label>
+        Reason
+        <div class="input-wrap"><i data-lucide="list"></i><select id="stockReason"></select></div>
+      </label>
+
+      <label>
+        Note
+        <span class="hint">Optional, for example an invoice number or customer name.</span>
+        <div class="input-wrap"><i data-lucide="sticky-note"></i><input type="text" id="stockNote" maxlength="300"></div>
+      </label>
+
+      <div id="stockPreview" class="stock-preview" style="display: none;"></div>
+      <div id="stockError" class="form-error" style="display: none;"></div>
+
+      <br>
+      <button type="submit" id="stockSaveButton" class="save-button"><i data-lucide="check"></i><span>Save</span></button>
+      <button type="button" class="cancel-button" onclick="closeStockModal()"><i data-lucide="x"></i>Cancel</button>
+    </form>
   </div>
 </div>
  
@@ -1895,7 +2367,8 @@ let formDirty = false;
 let detailsId = null;
  
 function formatMoney(number) {
-  return number.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₸";
+  // The API sends prices as text ("1500.50"), so convert to a number before formatting.
+  return Number(number || 0).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₸";
 }
  
 function drawIcons() {
@@ -1928,14 +2401,14 @@ function isLoggedIn() {
 }
  
 function showPage(name) {
-  const protectedPages = ["Dashboard", "Add", "Inventory", "Reports"];
+  const protectedPages = ["Dashboard", "Add", "Inventory", "Activity", "Reports"];
  
   if (protectedPages.includes(name) && !isLoggedIn()) {
     name = "Login";
     showAuthMessage("loginMessage", ["Please log in to continue."], "error");
   }
  
-  const names = ["Home", "Dashboard", "Add", "Inventory", "Reports", "Settings", "Login", "Register"];
+  const names = ["Home", "Dashboard", "Add", "Inventory", "Activity", "Reports", "Settings", "Login", "Register"];
  
   for (let i = 0; i < names.length; i++) {
     document.getElementById("page" + names[i]).style.display = "none";
@@ -1955,6 +2428,9 @@ function showPage(name) {
   }
   if (name === "Reports") {
     refreshReports();
+  }
+  if (name === "Activity") {
+    loadActivity();
   }
 }
  
@@ -2023,7 +2499,9 @@ async function request(url, options) {
   let response;
   const token = localStorage.getItem("stockwiseToken");
  
-  if (token && url.indexOf(PRODUCTS_URL) === 0) {
+  const needsLogin = url.indexOf(API_BASE_URL + "/api/") === 0 && url.indexOf(API_BASE_URL + "/api/auth/") !== 0;
+
+  if (token && needsLogin) {
     options = options || {};
     options.headers = Object.assign({}, options.headers, { Authorization: "Bearer " + token });
   }
@@ -2041,7 +2519,7 @@ async function request(url, options) {
     body = null;
   }
  
-  if (response.status === 401 && url.indexOf(PRODUCTS_URL) === 0) {
+  if (response.status === 401 && needsLogin) {
     handleSessionExpired();
   }
  
@@ -2138,13 +2616,19 @@ function showItems() {
   let html = "";
   let shown = 0;
  
+  const categoryChoice = document.getElementById("categoryFilter").value;
+  const statusChoice = document.getElementById("statusFilter").value;
+
   for (let i = 0; i < list.length; i++) {
     const item = list[i];
     const matchesName = String(item.name).toLowerCase().includes(search);
     const matchesCategory = categoryOf(item).toLowerCase().includes(search);
     const matchesId = String(item.id).includes(search);
- 
-    if (matchesName || matchesCategory || matchesId) {
+    const matchesSku = String(item.sku || "").toLowerCase().includes(search);
+    const passesCategory = categoryChoice === "" || item.category === categoryChoice;
+    const passesStatus = statusChoice === "" || getStatus(item) === statusChoice;
+
+    if ((matchesName || matchesCategory || matchesId || matchesSku) && passesCategory && passesStatus) {
       const status = getStatus(item);
       let statusText = "In stock";
       let statusClass = "in-stock";
@@ -2164,13 +2648,21 @@ function showItems() {
       const id = escapeHtml(item.id);
  
       html += "<tr class='row-" + status + "' onclick=\"showDetails('" + id + "')\">";
-      html += "<td>" + id + "</td>";
-      html += "<td><b>" + escapeHtml(item.name) + "</b></td>";
+      html += "<td><div class='name-cell'>" + thumbHtml(item) + "<div><b>" + escapeHtml(item.name) + "</b>";
+      if (item.sku) {
+        html += "<span class='sku-text'>" + escapeHtml(item.sku) + "</span>";
+      }
+      html += "</div></div></td>";
       html += "<td>" + escapeHtml(categoryOf(item)) + "</td>";
       html += "<td>" + item.quantity + "</td>";
       html += "<td><span class='badge " + statusClass + "'><i data-lucide='" + statusIcon + "'></i>" + statusText + "</span></td>";
       html += "<td>" + formatMoney(item.price) + "</td>";
-      html += "<td><button class='edit-button' onclick=\"event.stopPropagation(); editItem('" + id + "')\"><i data-lucide='pencil'></i>Edit</button> <button class='delete-button' aria-label='Delete' onclick=\"event.stopPropagation(); askDelete('" + id + "')\"><i data-lucide='trash-2'></i></button></td>";
+      html += "<td>";
+      html += "<button class='stock-in-button' title='Stock in' aria-label='Stock in' onclick=\"event.stopPropagation(); openStockModal('" + id + "', 'IN')\"><i data-lucide='arrow-down-to-line'></i></button> ";
+      html += "<button class='stock-out-button' title='Stock out' aria-label='Stock out' onclick=\"event.stopPropagation(); openStockModal('" + id + "', 'OUT')\"><i data-lucide='arrow-up-from-line'></i></button> ";
+      html += "<button class='edit-button' onclick=\"event.stopPropagation(); editItem('" + id + "')\"><i data-lucide='pencil'></i>Edit</button> ";
+      html += "<button class='delete-button' aria-label='Delete' onclick=\"event.stopPropagation(); askDelete('" + id + "')\"><i data-lucide='trash-2'></i></button>";
+      html += "</td>";
       html += "</tr>";
       shown = shown + 1;
     }
@@ -2217,18 +2709,88 @@ function showDetails(id) {
  
   detailsId = item.id;
   document.getElementById("detailsName").textContent = item.name;
- 
+
   let html = "";
   html += "<div><dt>ID</dt><dd>" + escapeHtml(item.id) + "</dd></div>";
+  html += "<div><dt>SKU / code</dt><dd>" + escapeHtml(item.sku || "-") + "</dd></div>";
   html += "<div><dt>Category</dt><dd>" + escapeHtml(categoryOf(item)) + "</dd></div>";
   html += "<div><dt>Status</dt><dd>" + statusText + "</dd></div>";
   html += "<div><dt>Quantity</dt><dd>" + item.quantity + "</dd></div>";
   html += "<div><dt>Price per item</dt><dd>" + formatMoney(item.price) + "</dd></div>";
   html += "<div><dt>Total value</dt><dd>" + formatMoney(item.quantity * item.price) + "</dd></div>";
   html += "<div><dt>Low stock level</dt><dd>" + lowStockOf(item) + "</dd></div>";
+  if (item.updatedAt) {
+    html += "<div><dt>Last updated</dt><dd>" + formatDate(item.updatedAt) + "</dd></div>";
+  }
   document.getElementById("detailsList").innerHTML = html;
- 
+
+  const description = document.getElementById("detailsDescription");
+  description.textContent = item.description || "";
+  description.style.display = item.description ? "block" : "none";
+
+  // Show the small thumbnail straight away, then swap in the full photo when it arrives.
+  const photo = document.getElementById("detailsPhoto");
+  photo.style.display = "none";
+  photo.removeAttribute("src");
+  photo.alt = item.name;
+  if (item.hasImage) {
+    if (isSafeImage(item.thumbnail)) {
+      photo.src = item.thumbnail;
+      photo.style.display = "block";
+    }
+    loadFullPhoto(item.id);
+  }
+
+  document.getElementById("detailsHistory").innerHTML = "<div class='history-row history-meta'>Loading...</div>";
+  loadProductHistory(item.id);
+
   document.getElementById("detailsModal").style.display = "flex";
+  drawIcons();
+}
+
+async function loadFullPhoto(id) {
+  try {
+    const result = await request(PRODUCTS_URL + "/" + encodeURIComponent(id) + "/image");
+    if (detailsId === id && result.data && isSafeImage(result.data.image)) {
+      const photo = document.getElementById("detailsPhoto");
+      photo.src = result.data.image;
+      photo.style.display = "block";
+    }
+  } catch (error) {
+    // The thumbnail is still shown, so a failed full-size load is not a problem.
+  }
+}
+
+async function loadProductHistory(id) {
+  const box = document.getElementById("detailsHistory");
+  try {
+    const result = await request(PRODUCTS_URL + "/" + encodeURIComponent(id) + "/movements");
+    if (detailsId !== id) {
+      return;
+    }
+    const moves = result.data || [];
+    if (moves.length === 0) {
+      box.innerHTML = "<div class='history-row history-meta'>No movements yet.</div>";
+      return;
+    }
+    let html = "";
+    for (let i = 0; i < moves.length && i < 20; i++) {
+      const move = moves[i];
+      html += "<div class='history-row'>";
+      html += "<span>" + moveBadge(move.type) + " " + moveAmount(move) + " · " + escapeHtml(move.reason || "") + "</span>";
+      html += "<span class='history-meta'>" + move.quantityBefore + " → " + move.quantityAfter + " · " + formatDate(move.createdAt) + "</span>";
+      html += "</div>";
+    }
+    box.innerHTML = html;
+  } catch (error) {
+    box.innerHTML = "<div class='history-row history-meta'>Could not load history: " + escapeHtml(error.message) + "</div>";
+  }
+}
+
+function stockFromDetails(type) {
+  const id = detailsId;
+  closeDetails();
+  openStockModal(id, type);
 }
  
 function closeDetails() {
@@ -2267,9 +2829,13 @@ function openModal() {
   document.getElementById("priceInput").value = "";
   document.getElementById("quantityInput").value = "";
   document.getElementById("lowInput").value = "";
+  document.getElementById("skuInput").value = "";
+  document.getElementById("descriptionInput").value = "";
+  resetPhotoPicker(null);
   showFormError([]);
   formDirty = false;
   document.getElementById("modal").style.display = "flex";
+  drawIcons();
 }
  
 function editItem(id) {
@@ -2286,6 +2852,9 @@ function editItem(id) {
   document.getElementById("priceInput").value = item.price;
   document.getElementById("quantityInput").value = item.quantity;
   document.getElementById("lowInput").value = lowStockOf(item);
+  document.getElementById("skuInput").value = item.sku || "";
+  document.getElementById("descriptionInput").value = item.description || "";
+  resetPhotoPicker(item.hasImage && isSafeImage(item.thumbnail) ? item.thumbnail : null);
 }
  
 function closeModal() {
@@ -2349,7 +2918,9 @@ async function saveItem(event) {
     category: category,
     price: Number(priceText),
     quantity: Number(quantityText),
-    lowStock: Number(lowText)
+    lowStock: Number(lowText),
+    sku: document.getElementById("skuInput").value.trim(),
+    description: document.getElementById("descriptionInput").value.trim()
   };
  
   let method = "POST";
@@ -2365,22 +2936,39 @@ async function saveItem(event) {
   document.getElementById("saveText").textContent = "Saving...";
  
   try {
-    await request(url, {
+    const result = await request(url, {
       method: method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(product)
     });
- 
+
     let savedText = "Item saved";
     if (editId !== null) {
       savedText = "Changes saved";
+    }
+
+    // Upload or remove the photo after the product itself is saved.
+    const savedId = (result.data && result.data.id) || editId;
+    try {
+      if (photoState.newImage) {
+        document.getElementById("saveText").textContent = "Uploading photo...";
+        await request(PRODUCTS_URL + "/" + encodeURIComponent(savedId) + "/image", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image: photoState.newImage, thumbnail: photoState.newThumbnail })
+        });
+      } else if (photoState.removed && editId !== null) {
+        await request(PRODUCTS_URL + "/" + encodeURIComponent(savedId) + "/image", { method: "DELETE" });
+      }
+    } catch (photoError) {
+      savedText = savedText + ", but the photo failed: " + photoError.message;
     }
  
     isSaving = false;
     formDirty = false;
     closeModal();
     showPage("Inventory");
-    showToast(savedText, "success");
+    showToast(savedText, savedText.indexOf("failed") === -1 ? "success" : "error");
   } catch (error) {
     showFormError(error.messages || [error.message]);
   }
@@ -2533,10 +3121,10 @@ function exportCsv() {
     return;
   }
  
-  let csv = "id,name,category,quantity,price,lowStock\n";
+  let csv = "id,sku,name,category,quantity,price,lowStock,description\n";
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
-    const row = [item.id, item.name, categoryOf(item), item.quantity, item.price, lowStockOf(item)];
+    const row = [item.id, item.sku || "", item.name, categoryOf(item), item.quantity, item.price, lowStockOf(item), item.description || ""];
     csv += row.map(quoteCsv).join(",") + "\n";
   }
  
@@ -2594,9 +3182,10 @@ function closeAllModals() {
   closeModal();
   closeDetails();
   closeDeleteModal();
+  closeStockModal();
 }
- 
-const modalIds = ["modal", "detailsModal", "deleteModal"];
+
+const modalIds = ["modal", "detailsModal", "deleteModal", "stockModal"];
 for (let i = 0; i < modalIds.length; i++) {
   document.getElementById(modalIds[i]).addEventListener("click", function (event) {
     if (event.target === event.currentTarget) {
@@ -2726,8 +3315,8 @@ async function register(event) {
   if (!isEmail(email)) {
     problems.push("Please enter a valid email address.");
   }
-  if (password.length < 8) {
-    problems.push("Password must be at least 8 characters.");
+  if (password.length < 12) {
+    problems.push("Password must be at least 12 characters.");
   }
   if (password !== confirm) {
     problems.push("Passwords do not match.");
@@ -2799,7 +3388,7 @@ function clearSession() {
 function updateAuthUI() {
   const loggedIn = isLoggedIn();
   const name = localStorage.getItem("stockwiseUser") || "";
-  const lockedButtons = ["navDashboard", "navAdd", "navInventory", "navReports"];
+  const lockedButtons = ["navDashboard", "navAdd", "navInventory", "navActivity", "navReports"];
  
   for (let i = 0; i < lockedButtons.length; i++) {
     document.getElementById(lockedButtons[i]).style.display = loggedIn ? "flex" : "none";
@@ -3022,6 +3611,426 @@ function exportReport() {
   showToast("Report exported", "success");
 }
  
+/* ================================================================
+   Helpers for dates, photos and movement badges
+   ================================================================ */
+
+function formatDate(value) {
+  const date = new Date(value);
+  if (isNaN(date.getTime())) {
+    return "-";
+  }
+  return date.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+
+// Only allow real image data URLs into <img src>, never anything else.
+function isSafeImage(value) {
+  return typeof value === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value);
+}
+
+function thumbHtml(item) {
+  if (item.hasImage && isSafeImage(item.thumbnail)) {
+    return "<div class='thumb'><img src='" + item.thumbnail + "' alt=''></div>";
+  }
+  return "<div class='thumb'><i data-lucide='image'></i></div>";
+}
+
+function moveBadge(type) {
+  const names = { IN: "Stock in", OUT: "Stock out", ADJUST: "Adjust" };
+  return "<span class='move-badge move-" + type + "'>" + (names[type] || escapeHtml(type)) + "</span>";
+}
+
+function moveAmount(move) {
+  if (move.type === "IN") {
+    return "<span class='plus'>+" + move.quantity + "</span>";
+  }
+  if (move.type === "OUT") {
+    return "<span class='minus'>−" + move.quantity + "</span>";
+  }
+  return "<b>= " + move.quantity + "</b>";
+}
+
+/* ================================================================
+   Product photo: pick, shrink in the browser, preview
+   ================================================================ */
+
+// newImage / newThumbnail are set when the user picks a new photo.
+// removed is true when the user clicked "Remove photo".
+let photoState = { newImage: null, newThumbnail: null, removed: false };
+
+function resetPhotoPicker(existingThumbnail) {
+  photoState = { newImage: null, newThumbnail: null, removed: false };
+  document.getElementById("photoInput").value = "";
+  showPhotoPreview(existingThumbnail);
+}
+
+function showPhotoPreview(src) {
+  const preview = document.getElementById("photoPreview");
+  if (src) {
+    preview.innerHTML = "<img src='" + src + "' alt='Product photo'>";
+  } else {
+    preview.innerHTML = "<i data-lucide='image-plus'></i>";
+  }
+  document.getElementById("photoRemoveButton").style.display = src ? "inline-flex" : "none";
+  document.getElementById("photoChooseText").textContent = src ? "Change photo" : "Choose photo";
+  drawIcons();
+}
+
+function loadImageFile(file) {
+  return new Promise(function (resolve, reject) {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      reject(new Error("This file could not be opened as an image."));
+    };
+    img.src = url;
+  });
+}
+
+// Draw the image on a canvas and export it as a JPEG data URL.
+// If square is true, the centre of the image is cropped to a square (for thumbnails).
+function drawToJpeg(img, maxSize, quality, square) {
+  let sx = 0;
+  let sy = 0;
+  let sw = img.naturalWidth;
+  let sh = img.naturalHeight;
+
+  if (square) {
+    const side = Math.min(sw, sh);
+    sx = (sw - side) / 2;
+    sy = (sh - side) / 2;
+    sw = side;
+    sh = side;
+  }
+
+  const scale = Math.min(1, maxSize / Math.max(sw, sh));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(sw * scale));
+  canvas.height = Math.max(1, Math.round(sh * scale));
+
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff"; // transparent PNGs get a white background
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", quality);
+}
+
+function dataUrlBytes(dataUrl) {
+  return Math.ceil((dataUrl.length - dataUrl.indexOf(",") - 1) * 3 / 4);
+}
+
+async function choosePhoto(input) {
+  const file = input.files && input.files[0];
+  if (!file) {
+    return;
+  }
+  if (["image/jpeg", "image/png", "image/webp"].indexOf(file.type) === -1) {
+    showFormError(["Please choose a JPG, PNG or WebP photo."]);
+    input.value = "";
+    return;
+  }
+  if (file.size > 15 * 1024 * 1024) {
+    showFormError(["That photo is too big. Please choose one under 15 MB."]);
+    input.value = "";
+    return;
+  }
+
+  try {
+    const img = await loadImageFile(file);
+
+    // Shrink until the photo is under ~1.8 MB (the server limit is 2 MB).
+    let image = drawToJpeg(img, 1200, 0.85, false);
+    const tries = [[1000, 0.75], [800, 0.7], [600, 0.6]];
+    for (let i = 0; i < tries.length && dataUrlBytes(image) > 1.8 * 1024 * 1024; i++) {
+      image = drawToJpeg(img, tries[i][0], tries[i][1], false);
+    }
+    const thumbnail = drawToJpeg(img, 160, 0.75, true);
+
+    photoState.newImage = image;
+    photoState.newThumbnail = thumbnail;
+    photoState.removed = false;
+    formDirty = true;
+    showFormError([]);
+    showPhotoPreview(thumbnail);
+  } catch (error) {
+    showFormError([error.message]);
+  }
+  input.value = "";
+}
+
+function removePhoto() {
+  photoState = { newImage: null, newThumbnail: null, removed: true };
+  formDirty = true;
+  showPhotoPreview(null);
+}
+
+/* ================================================================
+   Stock in / out / adjust
+   ================================================================ */
+
+const STOCK_REASONS = {
+  IN: ["Received", "Purchase", "Customer return", "Production", "Other"],
+  OUT: ["Sold", "Damaged", "Expired", "Used internally", "Other"],
+  ADJUST: ["Stock count", "Correction", "Other"]
+};
+
+let stockType = "IN";
+let stockSaving = false;
+
+async function openStockModal(id, type) {
+  if (items.length === 0) {
+    await loadProducts();
+  }
+  if (items.length === 0) {
+    showToast("Add a product first", "error");
+    return;
+  }
+
+  const select = document.getElementById("stockProduct");
+  let html = "";
+  const sorted = items.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+  for (let i = 0; i < sorted.length; i++) {
+    const item = sorted[i];
+    html += "<option value='" + escapeHtml(item.id) + "'>" + escapeHtml(item.name) +
+      (item.sku ? " (" + escapeHtml(item.sku) + ")" : "") + " · " + item.quantity + " in stock</option>";
+  }
+  select.innerHTML = html;
+  select.value = id || sorted[0].id;
+  select.disabled = Boolean(id);
+
+  document.getElementById("stockQuantity").value = "";
+  document.getElementById("stockNote").value = "";
+  document.getElementById("stockError").style.display = "none";
+  setStockType(type || "IN");
+  document.getElementById("stockModal").style.display = "flex";
+  document.getElementById("stockQuantity").focus();
+}
+
+function setStockType(type) {
+  stockType = type;
+  const types = ["IN", "OUT", "ADJUST"];
+  for (let i = 0; i < types.length; i++) {
+    document.getElementById("stockType-" + types[i]).classList.toggle("active", types[i] === type);
+  }
+
+  let html = "";
+  for (let i = 0; i < STOCK_REASONS[type].length; i++) {
+    html += "<option>" + STOCK_REASONS[type][i] + "</option>";
+  }
+  document.getElementById("stockReason").innerHTML = html;
+  document.getElementById("stockQuantityLabel").textContent = type === "ADJUST" ? "New total quantity (what you counted)" : "Quantity";
+  updateStockPreview();
+}
+
+function updateStockPreview() {
+  const item = findItem(document.getElementById("stockProduct").value);
+  const box = document.getElementById("stockPreview");
+  const text = document.getElementById("stockQuantity").value;
+
+  if (!item || text === "") {
+    box.style.display = "none";
+    return;
+  }
+
+  const amount = Number(text);
+  let after = amount;
+  if (stockType === "IN") {
+    after = item.quantity + amount;
+  }
+  if (stockType === "OUT") {
+    after = item.quantity - amount;
+  }
+
+  let message = "Current: " + item.quantity + " → After: " + after;
+  if (after < 0) {
+    message = "Not enough stock. Only " + item.quantity + " available.";
+  } else if (after === 0) {
+    message += " (will be out of stock)";
+  } else if (after <= lowStockOf(item)) {
+    message += " (will be low stock)";
+  }
+
+  box.textContent = message;
+  box.className = "stock-preview" + (after < 0 ? " bad" : "");
+  box.style.display = "block";
+}
+
+function closeStockModal() {
+  if (stockSaving) {
+    return;
+  }
+  document.getElementById("stockModal").style.display = "none";
+}
+
+async function saveStock(event) {
+  event.preventDefault();
+  if (stockSaving) {
+    return;
+  }
+
+  const id = document.getElementById("stockProduct").value;
+  const text = document.getElementById("stockQuantity").value;
+  const errorBox = document.getElementById("stockError");
+  const item = findItem(id);
+
+  let problem = "";
+  if (!item) {
+    problem = "Please choose a product.";
+  } else if (text === "") {
+    problem = "Please enter a quantity.";
+  } else if (stockType !== "ADJUST" && Number(text) === 0) {
+    problem = "Quantity must be more than 0.";
+  } else if (stockType === "OUT" && Number(text) > item.quantity) {
+    problem = "Not enough stock. Only " + item.quantity + " available.";
+  }
+  if (problem !== "") {
+    errorBox.textContent = problem;
+    errorBox.style.display = "block";
+    return;
+  }
+
+  stockSaving = true;
+  setBusy("stockSaveButton", true, "Saving...");
+  errorBox.style.display = "none";
+
+  try {
+    const result = await request(PRODUCTS_URL + "/" + encodeURIComponent(id) + "/stock", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: stockType,
+        quantity: Number(text),
+        reason: document.getElementById("stockReason").value,
+        note: document.getElementById("stockNote").value.trim()
+      })
+    });
+
+    stockSaving = false;
+    closeStockModal();
+
+    const updated = result.data.product;
+    const move = result.data.movement;
+    showToast(updated.name + ": " + move.quantityBefore + " → " + move.quantityAfter, "success");
+    if (getStatus(updated) === "out") {
+      showToast(updated.name + " is now out of stock", "error");
+    } else if (getStatus(updated) === "low") {
+      showToast(updated.name + " is running low (" + updated.quantity + " left)", "error");
+    }
+
+    await loadProducts();
+    if (document.getElementById("pageActivity").style.display === "block") {
+      loadActivity();
+    }
+  } catch (error) {
+    errorBox.textContent = error.message;
+    errorBox.style.display = "block";
+  }
+
+  stockSaving = false;
+  setBusy("stockSaveButton", false, "Save");
+}
+
+/* ================================================================
+   Activity page (all stock movements)
+   ================================================================ */
+
+let activity = [];
+
+async function loadActivity(showMessage) {
+  const type = document.getElementById("activityType").value;
+  if (items.length === 0) {
+    loadProducts(); // needed so clicking a row can open the product details
+  }
+  document.getElementById("activityLoading").style.display = "block";
+  document.getElementById("activityError").style.display = "none";
+
+  try {
+    const url = API_BASE_URL + "/api/movements?limit=200" + (type ? "&type=" + encodeURIComponent(type) : "");
+    const result = await request(url);
+    activity = Array.isArray(result.data) ? result.data : [];
+    document.getElementById("activityLoading").style.display = "none";
+    showActivity();
+    if (showMessage) {
+      showToast("Activity refreshed", "success");
+    }
+  } catch (error) {
+    activity = [];
+    document.getElementById("activityLoading").style.display = "none";
+    document.getElementById("activityErrorText").textContent = "Could not load activity: " + error.message;
+    document.getElementById("activityError").style.display = "block";
+    showActivity();
+  }
+}
+
+function userNameOf(move) {
+  return move.user && move.user.name ? move.user.name : "-";
+}
+
+function showActivity() {
+  const search = document.getElementById("activitySearch").value.toLowerCase();
+  let html = "";
+  let unitsIn = 0;
+  let unitsOut = 0;
+  let shown = 0;
+
+  for (let i = 0; i < activity.length; i++) {
+    const move = activity[i];
+    const text = (move.productName + " " + move.reason + " " + move.note + " " + userNameOf(move)).toLowerCase();
+    if (search !== "" && !text.includes(search)) {
+      continue;
+    }
+
+    shown = shown + 1;
+    if (move.type === "IN") {
+      unitsIn = unitsIn + move.quantity;
+    }
+    if (move.type === "OUT") {
+      unitsOut = unitsOut + move.quantity;
+    }
+
+    html += "<tr onclick=\"showDetails('" + escapeHtml(move.product) + "')\">";
+    html += "<td>" + formatDate(move.createdAt) + "</td>";
+    html += "<td><b>" + escapeHtml(move.productName) + "</b></td>";
+    html += "<td>" + moveBadge(move.type) + "</td>";
+    html += "<td>" + moveAmount(move) + "</td>";
+    html += "<td>" + move.quantityBefore + " → " + move.quantityAfter + "</td>";
+    html += "<td>" + escapeHtml(move.reason || "") + (move.note ? "<span class='sku-text'>" + escapeHtml(move.note) + "</span>" : "") + "</td>";
+    html += "<td>" + escapeHtml(userNameOf(move)) + "</td>";
+    html += "</tr>";
+  }
+
+  document.getElementById("activityRows").innerHTML = html;
+  document.getElementById("activityIn").textContent = unitsIn;
+  document.getElementById("activityOut").textContent = unitsOut;
+  document.getElementById("activityCount").textContent = shown;
+
+  const failed = document.getElementById("activityError").style.display === "block";
+  document.getElementById("activityEmpty").style.display = !failed && shown === 0 ? "block" : "none";
+  document.getElementById("activityTable").style.display = shown > 0 ? "block" : "none";
+  drawIcons();
+}
+
+function exportActivity() {
+  if (activity.length === 0) {
+    showToast("There is nothing to export yet", "error");
+    return;
+  }
+  let csv = "date,product,type,quantity,before,after,reason,note,user\n";
+  for (let i = 0; i < activity.length; i++) {
+    const move = activity[i];
+    const row = [formatDate(move.createdAt), move.productName, move.type, move.quantity,
+      move.quantityBefore, move.quantityAfter, move.reason || "", move.note || "", userNameOf(move)];
+    csv += row.map(quoteCsv).join(",") + "\n";
+  }
+  downloadCsv("stockwise-activity.csv", csv);
+  showToast("Activity exported", "success");
+}
+
 updateAuthUI();
 if (isLoggedIn()) {
   showPage("Dashboard");
