@@ -156,6 +156,38 @@ test("Photos, stock movements and delete/restore", {
             assert.ok(response.body.data.some(p => p.id === productId));
         });
 
+        await t.test("Profile: read, update and change password", async () => {
+            let response = await request(app).get("/api/auth/me").set(auth());
+            assert.equal(response.status, 200);
+            assert.equal(response.body.data.email, email);
+            assert.equal(response.body.data.password, undefined);
+
+            response = await request(app).get("/api/auth/me");
+            assert.equal(response.status, 401);
+
+            response = await request(app).put("/api/auth/me").set(auth()).send({ name: "Renamed Tester" });
+            assert.equal(response.status, 200);
+            assert.equal(response.body.data.name, "Renamed Tester");
+
+            response = await request(app).put("/api/auth/me").set(auth()).send({ password: "sneaky" });
+            assert.equal(response.status, 400);
+
+            response = await request(app).put("/api/auth/password").set(auth())
+                .send({ currentPassword: "WrongPassword123!", newPassword: "AnotherPassword456!" });
+            assert.equal(response.status, 400);
+
+            response = await request(app).put("/api/auth/password").set(auth())
+                .send({ currentPassword: "TestPassword123!", newPassword: "short" });
+            assert.equal(response.status, 400);
+
+            response = await request(app).put("/api/auth/password").set(auth())
+                .send({ currentPassword: "TestPassword123!", newPassword: "AnotherPassword456!" });
+            assert.equal(response.status, 200);
+
+            response = await request(app).post("/api/auth/login").send({ email, password: "AnotherPassword456!" });
+            assert.equal(response.status, 200);
+        });
+
         await t.test("Invalid and missing ids return clean errors", async () => {
             let response = await request(app).delete("/api/products/not-an-id").set(auth());
             assert.equal(response.status, 400);

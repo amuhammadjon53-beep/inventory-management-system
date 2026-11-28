@@ -237,17 +237,17 @@ router.put("/:id/image", async (req, res) => {
         const full = parseDataUrl(image, ProductImage.MAX_IMAGE_BYTES, "Image");
         parseDataUrl(thumbnail, 50 * 1024, "Thumbnail");
 
-        await ProductImage.findOneAndUpdate(
-            { product: product._id },
-            {
-                product: product._id,
-                contentType: full.contentType,
-                data: full.buffer,
-                size: full.buffer.length,
-                uploadedBy: currentUserId(req)
-            },
-            { upsert: true, returnDocument: "after", runValidators: true, setDefaultsOnInsert: true }
-        );
+        // Load the existing photo (or start a new one) and save it as a document,
+        // so the size check sees a normal Buffer.
+        let photo = await ProductImage.findOne({ product: product._id });
+        if (!photo) {
+            photo = new ProductImage({ product: product._id });
+        }
+        photo.contentType = full.contentType;
+        photo.data = full.buffer;
+        photo.size = full.buffer.length;
+        photo.uploadedBy = currentUserId(req);
+        await photo.save();
 
         product.thumbnail = thumbnail;
         product.hasImage = true;

@@ -125,3 +125,28 @@ TEST_MONGODB_URI="mongodb://127.0.0.1:27017/inventory_management_test" npm test
 ```
 
 Without `TEST_MONGODB_URI` it is skipped.
+
+---
+
+# Redesign (branch `feature/redesign`)
+
+Built on top of `feature/photos-and-stock-movements`.
+
+## Frontend
+- **New look:** dark "glass" design (frosted cards, purple → cyan gradients, animated background). Light mode is in Settings and on the sun/moon button in the top bar.
+- **Animations:** page entrance, staggered rows and cards, counting numbers, growing charts, toasts with a timer bar, a ringing bell. They can be turned off in Settings and respect the system "reduce motion" option.
+- **Dashboard:** stats, a stock in/out chart for the last 7 days, a stock health ring, "needs attention" and "recent activity" lists, and value by category.
+- **Notification bell:** shows low and out-of-stock items, and the badge counts new alerts. It remembers what you've already seen (`localStorage` key `stockwiseSeenAlerts`).
+- **Inventory:** table or photo-grid view, a "Low + out" filter, sort by total value, and a quantity bar.
+- **Profile page:** edit name and email, change password with a strength meter.
+- Registering now logs you straight in, because the backend already returns a token.
+- You can drag and drop photos onto the photo box.
+
+## Backend
+| Method | Endpoint | Body |
+|---|---|---|
+| GET | `/api/auth/me` | – |
+| PUT | `/api/auth/me` | `{ "name": "...", "email": "..." }` |
+| PUT | `/api/auth/password` | `{ "currentPassword": "...", "newPassword": "..." }` |
+
+All three need the token. Profile writes go through `user.save()`, because the `User` model blocks `updateOne` and similar calls. The new password must follow the same 12-character rule.

@@ -26,6 +26,11 @@ Small businesses may rely on manual records or spreadsheets to track their inven
 - Low-stock alerts
 - Reports with CSV export
 - Protected features for authorized users
+- Live dashboard with 7-day stock chart, stock health ring and category values
+- Low-stock notification bell
+- Table or photo-grid inventory view
+- Profile page (edit name / email, change password)
+- Dark glass design with light mode and animations
 
 ## Technology Stack
 
@@ -62,6 +67,9 @@ All product and movement endpoints need the header `Authorization: Bearer <token
 |---|---|---|
 | POST | `/api/auth/register` | Create an account (password 12–128 characters) |
 | POST | `/api/auth/login` | Log in and receive a token |
+| GET | `/api/auth/me` | Get your profile |
+| PUT | `/api/auth/me` | Update your name / email |
+| PUT | `/api/auth/password` | Change password (needs current password) |
 | GET | `/api/products` | Retrieve all products (deleted ones hidden) |
 | GET | `/api/products/:id` | Retrieve one product |
 | POST | `/api/products` | Create a new product (logs "Initial stock") |
@@ -174,3 +182,4 @@ The frontend communicates with the backend using JavaScript `fetch()` requests.
 - Product photos (resized in the browser, stored in MongoDB).
 - Stock in / out / adjust with a full movement history and an Activity page.
 - SKU and description fields; category and stock-level filters.
+- Redesigned frontend (dark glass theme, animations, dashboard charts, notification bell, grid view, profile page).
