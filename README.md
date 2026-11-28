@@ -14,14 +14,17 @@ Small businesses may rely on manual records or spreadsheets to track their inven
 - Shop employees
 - Inventory administrators
 
-## Planned Features
+## Features
 
 - User registration and login
 - Inventory dashboard
-- Add, view, update, and delete products
-- Search and filter products
-- Track stock coming in and going out
+- Add, view, update, and delete products (with undo)
+- Product photos
+- Search and filter products (name, SKU, category, stock level)
+- Track stock coming in and going out (stock in / out / adjust)
+- Stock activity history with CSV export
 - Low-stock alerts
+- Reports with CSV export
 - Protected features for authorized users
 
 ## Technology Stack
@@ -45,7 +48,7 @@ Small businesses may rely on manual records or spreadsheets to track their inven
 
 ## Backend API
 
-The backend currently provides HTTP endpoints for products.
+The backend provides HTTP endpoints for authentication, products, product photos and stock movements.
 
 ### Base URL
 
@@ -53,10 +56,26 @@ The backend currently provides HTTP endpoints for products.
 
 ### Available Endpoints
 
+All product and movement endpoints need the header `Authorization: Bearer <token>` (from login/register).
+
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/products` | Retrieve all products |
-| POST | `/api/products` | Create a new product |
+| POST | `/api/auth/register` | Create an account (password 12–128 characters) |
+| POST | `/api/auth/login` | Log in and receive a token |
+| GET | `/api/products` | Retrieve all products (deleted ones hidden) |
+| GET | `/api/products/:id` | Retrieve one product |
+| POST | `/api/products` | Create a new product (logs "Initial stock") |
+| PUT | `/api/products/:id` | Update a product (a quantity change is logged as ADJUST) |
+| DELETE | `/api/products/:id` | Delete a product (soft delete, can be undone) |
+| POST | `/api/products/:id/restore` | Undo a delete |
+| GET | `/api/products/:id/image` | Get the full-size photo |
+| PUT | `/api/products/:id/image` | Upload or replace the photo |
+| DELETE | `/api/products/:id/image` | Remove the photo |
+| POST | `/api/products/:id/stock` | Record stock IN / OUT / ADJUST |
+| GET | `/api/products/:id/movements` | Stock history of one product |
+| GET | `/api/movements?type=&limit=` | Recent stock movements for all products |
+
+See `docs/photos-and-stock-movements.md` for request and response examples.
 
 ### Product JSON Structure
 
@@ -66,7 +85,14 @@ The backend currently provides HTTP endpoints for products.
   "name": "Laptop",
   "category": "Electronics",
   "price": "500.00",
-  "quantity": 10
+  "quantity": 10,
+  "lowStock": 5,
+  "sku": "EL-001",
+  "description": "Optional notes",
+  "hasImage": true,
+  "thumbnail": "data:image/jpeg;base64,...",
+  "createdAt": "2026-11-29T10:00:00.000Z",
+  "updatedAt": "2026-11-29T10:00:00.000Z"
 }
 ```
 
@@ -143,3 +169,8 @@ The frontend communicates with the backend using JavaScript `fetch()` requests.
 
 - Express backend configured.
 - GET products endpoint implemented
+- MongoDB persistence and JWT authentication implemented.
+- Full product CRUD with soft delete and undo.
+- Product photos (resized in the browser, stored in MongoDB).
+- Stock in / out / adjust with a full movement history and an Activity page.
+- SKU and description fields; category and stock-level filters.
