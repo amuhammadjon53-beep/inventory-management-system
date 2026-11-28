@@ -9,17 +9,32 @@ const app = express();
 const PORT = 3000;
 
 const productRoutes = require("./routes/productRoutes");
+const movementRoutes = require("./routes/movementRoutes");
 const authRoutes = require("./routes/authRoutes");
 
 app.use(cors());
-app.use(express.json());
+// 4 MB so product photos (max 2 MB, sent as base64) fit in the request body.
+app.use(express.json({ limit: "4mb" }));
 
 app.get("/", (req, res) => {
     res.send("Inventory Management System API is running!");
 });
 
 app.use("/api/products", productRoutes);
+app.use("/api/movements", movementRoutes);
 app.use("/api/auth", authRoutes);
+
+// A request body that is too big (for example a huge photo) or is not valid JSON.
+app.use((error, req, res, next) => {
+    if (error.type === "entity.too.large") {
+        return res.status(413).json({ success: false, message: "Request is too large (max 4 MB)", data: null });
+    }
+    if (error.type === "entity.parse.failed") {
+        return res.status(400).json({ success: false, message: "Request body is not valid JSON", data: null });
+    }
+    console.error("Unhandled error:", error);
+    res.status(500).json({ success: false, message: "Something went wrong", data: null });
+});
 
 // Export the app so Supertest can test it.
 module.exports = app;

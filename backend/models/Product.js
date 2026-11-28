@@ -49,6 +49,42 @@ const productSchema = new mongoose.Schema({
       validator: Number.isSafeInteger,
       message: "Low stock threshold must be a whole number"
     }
+  },
+  // Optional product code, e.g. "EL-001" or a barcode number.
+  sku: {
+    type: String,
+    trim: true,
+    uppercase: true,
+    maxlength: 40
+  },
+  description: {
+    type: String,
+    trim: true,
+    maxlength: 500
+  },
+  // Small preview image (data URL, max ~50 KB) shown in the inventory table.
+  // The full-size photo is stored separately in the ProductImage collection.
+  thumbnail: {
+    type: String,
+    maxlength: 70000
+  },
+  hasImage: {
+    type: Boolean,
+    default: false
+  },
+  // Who created / last changed the product.
+  createdBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User"
+  },
+  updatedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User"
+  },
+  // Soft delete: set when a product is deleted so it can be restored ("Undo").
+  deletedAt: {
+    type: Date,
+    default: null
   }
 }, {
   timestamps: true,
@@ -66,4 +102,7 @@ const productSchema = new mongoose.Schema({
   }
 });
 
+productSchema.index({ deletedAt: 1 });
+
 module.exports = mongoose.model("Product", productSchema);
+module.exports.categories = categories;
