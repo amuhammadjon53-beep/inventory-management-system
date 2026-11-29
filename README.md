@@ -26,6 +26,7 @@ Small businesses may rely on manual records or spreadsheets to track their inven
 - Low-stock alerts
 - Reports with CSV export
 - Protected features for authorized users
+- Businesses with their own private inventory, team members, roles (owner / admin / manager / staff) and email invitations
 - Live dashboard with 7-day stock chart, stock health ring and category values
 - Low-stock notification bell
 - Table or photo-grid inventory view
@@ -61,7 +62,7 @@ The backend provides HTTP endpoints for authentication, products, product photos
 
 ### Available Endpoints
 
-All product and movement endpoints need the header `Authorization: Bearer <token>` (from login/register).
+All product and movement endpoints need `Authorization: Bearer <token>` **and** `X-Business-Id: <business id>`. Businesses, teams and roles are explained in `docs/businesses-and-teams.md`.
 
 | Method | Endpoint | Description |
 |---|---|---|

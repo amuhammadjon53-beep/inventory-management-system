@@ -513,7 +513,7 @@ body.light .move.ADJUST { color: var(--indigo); }
 .list-row:hover { background: var(--glass-hover); padding-left: 12px; }
 .list-main { flex: 1; min-width: 0; }
 .list-main b { display: block; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.list-main span { display: block; font-size: 0.76rem; color: var(--muted); }
+.list-main > span { display: block; font-size: 0.76rem; color: var(--muted); }
 .empty-mini { padding: 26px 10px; text-align: center; color: var(--muted); font-size: 0.88rem; }
 .empty-mini svg { display: block; width: 30px; height: 30px; margin: 0 auto 8px; color: var(--green); }
 
@@ -649,8 +649,8 @@ body.light .modal { background: rgba(30, 35, 70, 0.28); }
 .history-row:last-child { border-bottom: none; }
 .history-meta { color: var(--muted); font-size: 0.78rem; text-align: right; }
 
-.segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: var(--input); border: 1px solid var(--border); margin-top: 14px; }
-.segment { padding: 10px; border: none; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+.segmented { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--input); border: 1px solid var(--border); margin-top: 14px; }
+.segment { flex: 1; padding: 10px; border: none; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
 .segment svg { width: 16px; height: 16px; }
 .segment.active.IN { background: linear-gradient(135deg, #10b981, #059669); color: white; box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.9); }
 .segment.active.OUT { background: linear-gradient(135deg, #f97316, #ea580c); color: white; box-shadow: 0 8px 20px -8px rgba(249, 115, 22, 0.9); }
@@ -788,6 +788,36 @@ body.sidebar-closed .footer, body.guest .footer { margin-left: 14px; }
 .footer a { color: var(--muted); text-decoration: none; margin-left: 18px; font-weight: 600; }
 .footer a:hover { color: var(--text); }
 
+/* ---------- Business switcher & team ---------- */
+.biz-switcher { margin: 0 0 6px; }
+.biz-current { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--glass); color: var(--text); cursor: pointer; text-align: left; transition: background 0.25s, border-color 0.25s; }
+.biz-current:hover { background: var(--glass-hover); border-color: var(--border-strong); }
+.biz-current > svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+.biz-logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #10b981, #0891b2); color: white; display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
+.biz-text { min-width: 0; flex: 1; }
+.biz-text b { display: block; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.biz-text span { display: block; font-size: 0.74rem; color: var(--muted); }
+.biz-menu { left: 0; right: auto; width: 100%; min-width: 230px; transform-origin: top left; }
+.biz-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: none; border-radius: 11px; background: transparent; color: var(--text); cursor: pointer; text-align: left; font-weight: 600; }
+.biz-item:hover { background: var(--glass-hover); }
+.biz-item .biz-logo { width: 28px; height: 28px; font-size: 0.72rem; border-radius: 8px; }
+.biz-item svg { width: 16px; height: 16px; margin-left: auto; color: var(--green); }
+.role { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; text-transform: capitalize; }
+.role.owner { background: rgba(244, 114, 182, 0.15); color: var(--pink); }
+.role.admin { background: rgba(139, 92, 246, 0.17); color: #a78bfa; }
+.role.manager { background: rgba(34, 211, 238, 0.14); color: var(--cyan); }
+.role.staff { background: var(--glass-strong); color: var(--muted); }
+body.light .role.admin { color: var(--violet); }
+.member-row { display: flex; align-items: center; gap: 12px; padding: 12px 6px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.member-row:last-child { border-bottom: none; }
+.member-row select { width: auto; min-width: 140px; padding: 7px 34px 7px 12px; font-size: 0.85rem; }
+.role-guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.role-guide div { padding: 14px; border-radius: 14px; background: var(--input); border: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+.role-guide b { display: block; margin: 6px 0 4px; color: var(--text); }
+.invite-card { display: flex; align-items: center; gap: 16px; padding: 18px; margin-bottom: 12px; flex-wrap: wrap; animation: rise 0.5s var(--ease) both; }
+.start-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+@media (max-width: 900px) { .start-grid { grid-template-columns: 1fr; } }
+
 /* ---------- Guest vs logged-in ---------- */
 body.guest .member-only, body.guest #sidebarToggle { display: none !important; }
 body:not(.guest) .guest-only { display: none !important; }
@@ -870,19 +900,30 @@ body.no-animations .reveal { opacity: 1; transform: none; }
     <span>Stock<span class="gradient-text">Wise</span></span>
   </div>
 
+  <div class="biz-switcher rel" id="bizSwitcher">
+    <button class="biz-current" onclick="toggleBizMenu(event)" title="Switch business">
+      <div class="biz-logo" id="bizLogo">?</div>
+      <div class="biz-text"><b id="bizName">No business yet</b><span id="bizRole">Create or join one</span></div>
+      <i data-lucide="chevrons-up-down"></i>
+    </button>
+    <div class="dropdown biz-menu" id="bizMenu" onclick="event.stopPropagation()"></div>
+  </div>
+
   <div class="nav-section">Workspace</div>
   <button id="navDashboard" class="nav-link" onclick="showPage('Dashboard')"><i data-lucide="layout-dashboard"></i>Dashboard</button>
   <button id="navInventory" class="nav-link" onclick="showPage('Inventory')"><i data-lucide="boxes"></i>Inventory<span id="navInventoryBadge" class="nav-badge" style="display:none"></span></button>
   <button id="navActivity" class="nav-link" onclick="showPage('Activity')"><i data-lucide="history"></i>Stock activity</button>
   <button id="navReports" class="nav-link" onclick="showPage('Reports')"><i data-lucide="chart-column"></i>Reports</button>
+  <button id="navTeam" class="nav-link" onclick="showPage('Team')"><i data-lucide="users"></i>Team</button>
 
   <div class="nav-section">Account</div>
+  <button id="navInvitations" class="nav-link" onclick="showPage('Invitations')"><i data-lucide="mail"></i>Invitations<span id="navInviteBadge" class="nav-badge" style="display:none"></span></button>
   <button id="navProfile" class="nav-link" onclick="showPage('Profile')"><i data-lucide="circle-user-round"></i>Profile</button>
   <button id="navSettings" class="nav-link" onclick="showPage('Settings')"><i data-lucide="settings"></i>Settings</button>
 
   <div class="sidebar-spacer"></div>
 
-  <button class="btn btn-primary btn-block" style="margin-bottom:12px" onclick="openModal()"><i data-lucide="plus"></i>Add item</button>
+  <button class="btn btn-primary btn-block" style="margin-bottom:12px" data-min-role="manager" onclick="openModal()"><i data-lucide="plus"></i>Add item</button>
   <div class="sidebar-user" onclick="showPage('Profile')" title="Your profile">
     <div class="avatar" id="sidebarAvatar">?</div>
     <div class="sidebar-user-text"><b id="sidebarName">Guest</b><span id="sidebarEmail"></span></div>
@@ -1042,7 +1083,7 @@ body.no-animations .reveal { opacity: 1; transform: none; }
         </div>
         <div class="actions">
           <button class="btn" onclick="openStockModal(null, 'IN')"><i data-lucide="arrow-left-right"></i>Record movement</button>
-          <button class="btn btn-primary" onclick="openModal()"><i data-lucide="plus"></i>Add item</button>
+          <button class="btn btn-primary" data-min-role="manager" onclick="openModal()"><i data-lucide="plus"></i>Add item</button>
         </div>
       </div>
 
@@ -1094,7 +1135,7 @@ body.no-animations .reveal { opacity: 1; transform: none; }
         <div class="actions">
           <button class="btn" onclick="refreshProducts()"><i data-lucide="rotate-cw"></i>Refresh</button>
           <button class="btn" onclick="exportCsv()"><i data-lucide="download"></i>Export CSV</button>
-          <button class="btn btn-primary" onclick="openModal()"><i data-lucide="plus"></i>Add item</button>
+          <button class="btn btn-primary" data-min-role="manager" onclick="openModal()"><i data-lucide="plus"></i>Add item</button>
         </div>
       </div>
 
@@ -1128,7 +1169,7 @@ body.no-animations .reveal { opacity: 1; transform: none; }
         <div class="empty-icon"><i data-lucide="package-open"></i></div>
         <h3>Your inventory is empty</h3>
         <p>Add your first product and it will show up here.</p>
-        <button class="btn btn-primary" onclick="openModal()"><i data-lucide="plus"></i>Add your first item</button>
+        <button class="btn btn-primary" data-min-role="manager" onclick="openModal()"><i data-lucide="plus"></i>Add your first item</button>
       </div>
       <div id="noResultsMessage" class="empty glass" style="display:none">
         <div class="empty-icon"><i data-lucide="search-x"></i></div>
@@ -1206,7 +1247,7 @@ body.no-animations .reveal { opacity: 1; transform: none; }
       <div id="reportEmpty" class="empty glass" style="display:none">
         <div class="empty-icon"><i data-lucide="chart-pie"></i></div>
         <h3>No data yet</h3><p>Add some products to see your reports.</p>
-        <button class="btn btn-primary" onclick="openModal()"><i data-lucide="plus"></i>Add your first item</button>
+        <button class="btn btn-primary" data-min-role="manager" onclick="openModal()"><i data-lucide="plus"></i>Add your first item</button>
       </div>
       <div id="reportBody">
         <div class="stats">
@@ -1269,6 +1310,102 @@ body.no-animations .reveal { opacity: 1; transform: none; }
           <button class="btn btn-danger" onclick="logoutUser()"><i data-lucide="log-out"></i>Log out</button>
         </div>
       </div>
+    </section>
+
+    <!-- ============================ START (no business yet) ============================ -->
+    <section id="pageStart" class="page" style="display:none">
+      <div class="page-head"><div><h1>Let's set up your <span class="gradient-text">business</span></h1><p>Create your own business, or join one you were invited to.</p></div></div>
+      <div class="start-grid">
+        <div class="card glass">
+          <div class="card-head"><h2><i data-lucide="store"></i>Create a business</h2></div>
+          <p class="muted small">You will be the <span class="role owner">owner</span>. You can invite your team afterwards.</p>
+          <form onsubmit="createBusiness(event)" novalidate>
+            <label class="field">Business name<div class="input-wrap"><i data-lucide="building-2"></i><input type="text" id="newBizName" maxlength="80" placeholder="e.g. MIM Tissue Shop"></div></label>
+            <label class="field">Currency<div class="input-wrap"><i data-lucide="coins"></i>
+              <select id="newBizCurrency"><option value="KZT">₸ Kazakhstani tenge (KZT)</option><option value="TJS">Tajik somoni (TJS)</option><option value="UZS">Uzbek som (UZS)</option><option value="KGS">Kyrgyz som (KGS)</option><option value="RUB">₽ Russian ruble (RUB)</option><option value="USD">$ US dollar (USD)</option><option value="EUR">€ Euro (EUR)</option></select></div></label>
+            <div id="newBizMessage"></div>
+            <div class="modal-foot" style="justify-content:flex-start"><button type="submit" id="newBizButton" class="btn btn-primary btn-lg"><i data-lucide="sparkles"></i><span>Create business</span></button></div>
+          </form>
+        </div>
+        <div class="card glass">
+          <div class="card-head"><h2><i data-lucide="mail-open"></i>Invitations for you</h2><button class="btn btn-sm" onclick="loadMyInvitations()"><i data-lucide="rotate-cw"></i>Check</button></div>
+          <div id="startInvites"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ TEAM ============================ -->
+    <section id="pageTeam" class="page" style="display:none">
+      <div class="page-head">
+        <div><h1>Team</h1><p id="teamSubtitle">People who can see and work in this business.</p></div>
+        <div class="actions"><button class="btn" onclick="loadTeam(true)"><i data-lucide="rotate-cw"></i>Refresh</button></div>
+      </div>
+      <div class="dash-grid">
+        <div class="card glass">
+          <div class="card-head"><h2><i data-lucide="users"></i>Members</h2><span class="chip" id="memberCount">0</span></div>
+          <div id="memberList"></div>
+        </div>
+        <div>
+          <div class="card glass" data-min-role="admin" style="margin-bottom:18px">
+            <div class="card-head"><h2><i data-lucide="user-plus"></i>Invite someone</h2></div>
+            <form onsubmit="inviteMember(event)" novalidate>
+              <label class="field">Email<div class="input-wrap"><i data-lucide="mail"></i><input type="email" id="inviteEmail" placeholder="worker@email.com"></div></label>
+              <label class="field">Role<div class="input-wrap"><i data-lucide="shield"></i><select id="inviteRole"></select></div></label>
+              <div id="inviteMessage"></div>
+              <div class="modal-foot" style="justify-content:flex-start"><button type="submit" id="inviteButton" class="btn btn-primary"><i data-lucide="send"></i><span>Send invitation</span></button></div>
+            </form>
+            <p class="muted small" style="margin-top:12px">They will see the invitation under <b>Invitations</b> after they log in or register with this email.</p>
+          </div>
+          <div class="card glass" data-min-role="admin">
+            <div class="card-head"><h2><i data-lucide="hourglass"></i>Pending invitations</h2></div>
+            <div id="pendingInvites"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass" style="margin-bottom:18px">
+        <div class="card-head"><h2><i data-lucide="shield-check"></i>What each role can do</h2></div>
+        <div class="role-guide">
+          <div><span class="role owner">owner</span><b>Everything</b>Delete the business, hand over ownership, plus everything below.</div>
+          <div><span class="role admin">admin</span><b>Manage the team</b>Invite people, change roles, edit business settings.</div>
+          <div><span class="role manager">manager</span><b>Manage products</b>Add, edit, delete products and photos, adjust stock counts.</div>
+          <div><span class="role staff">staff</span><b>Daily work</b>See all stock and record stock in and stock out.</div>
+        </div>
+      </div>
+
+      <div class="dash-grid even">
+        <div class="card glass">
+          <div class="card-head"><h2><i data-lucide="store"></i>Business settings</h2></div>
+          <form onsubmit="saveBusiness(event)" novalidate>
+            <label class="field">Business name<div class="input-wrap"><i data-lucide="building-2"></i><input type="text" id="bizNameInput" maxlength="80"></div></label>
+            <label class="field">Currency<div class="input-wrap"><i data-lucide="coins"></i>
+              <select id="bizCurrencyInput"><option value="KZT">₸ Kazakhstani tenge (KZT)</option><option value="TJS">Tajik somoni (TJS)</option><option value="UZS">Uzbek som (UZS)</option><option value="KGS">Kyrgyz som (KGS)</option><option value="RUB">₽ Russian ruble (RUB)</option><option value="USD">$ US dollar (USD)</option><option value="EUR">€ Euro (EUR)</option></select></div></label>
+            <div id="bizMessage"></div>
+            <div class="modal-foot" style="justify-content:flex-start" data-min-role="admin"><button type="submit" id="bizSaveButton" class="btn btn-primary"><i data-lucide="check"></i><span>Save</span></button></div>
+          </form>
+        </div>
+        <div class="card glass" style="border-color:rgba(248,113,113,.3)">
+          <div class="card-head"><h2 style="color:var(--red)"><i data-lucide="triangle-alert" style="color:var(--red)"></i>Danger zone</h2></div>
+          <div class="setting-row" id="leaveRow">
+            <div><div class="setting-title">Leave this business</div><div class="setting-text">You will lose access until someone invites you again.</div></div>
+            <button class="btn btn-danger" onclick="leaveBusiness()"><i data-lucide="log-out"></i>Leave</button>
+          </div>
+          <div class="setting-row" data-min-role="owner">
+            <div style="flex:1;min-width:200px"><div class="setting-title">Delete business</div><div class="setting-text">Deletes ALL products, photos and history for everyone. Type the business name to confirm.</div>
+              <input type="text" id="deleteBizConfirm" placeholder="Business name" style="margin-top:10px"></div>
+            <button class="btn btn-danger solid" onclick="deleteBusiness()"><i data-lucide="trash-2"></i>Delete</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ INVITATIONS ============================ -->
+    <section id="pageInvitations" class="page" style="display:none">
+      <div class="page-head">
+        <div><h1>Invitations</h1><p>Businesses that invited you to join their team.</p></div>
+        <div class="actions"><button class="btn" onclick="loadMyInvitations(true)"><i data-lucide="rotate-cw"></i>Refresh</button></div>
+      </div>
+      <div id="invitationList"></div>
     </section>
 
     <!-- ============================ SETTINGS ============================ -->
@@ -1341,7 +1478,7 @@ body.no-animations .reveal { opacity: 1; transform: none; }
         <label class="field">SKU / code <span class="hint">Optional, e.g. EL-001</span><div class="input-wrap"><i data-lucide="scan-barcode"></i><input type="text" id="skuInput" maxlength="40" style="text-transform:uppercase"></div></label>
         <label class="field">Category<div class="input-wrap"><i data-lucide="layers"></i>
           <select id="categoryInput"><option value="">Choose a category</option><option>General</option><option>Electronics</option><option>Clothing</option><option>Supplies</option><option>Food and Drink</option><option>Other</option></select></div></label>
-        <label class="field">Price per item (₸) <span class="hint">Up to two decimals, e.g. 1500.50</span><div class="input-wrap"><i data-lucide="banknote"></i><input type="text" id="priceInput" inputmode="decimal" oninput="onlyPrice(this)"></div></label>
+        <label class="field">Price per item (<span class="currencyLabel">₸</span>) <span class="hint">Up to two decimals, e.g. 1500.50</span><div class="input-wrap"><i data-lucide="banknote"></i><input type="text" id="priceInput" inputmode="decimal" oninput="onlyPrice(this)"></div></label>
         <label class="field">Quantity<div class="input-wrap"><i data-lucide="hash"></i><input type="text" id="quantityInput" inputmode="numeric" oninput="onlyNumbers(this)"></div></label>
         <label class="field">Low stock level <span class="hint">Alert when quantity is this or less</span><div class="input-wrap"><i data-lucide="triangle-alert"></i><input type="text" id="lowInput" inputmode="numeric" oninput="onlyNumbers(this)"></div></label>
       </div>
@@ -1382,8 +1519,8 @@ body.no-animations .reveal { opacity: 1; transform: none; }
     <h3 style="margin-top:18px">Recent stock movements</h3>
     <div id="detailsHistory" class="history"></div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-danger" onclick="deleteFromDetails()"><i data-lucide="trash-2"></i>Delete</button>
-      <button type="button" class="btn" onclick="editFromDetails()"><i data-lucide="pencil"></i>Edit</button>
+      <button type="button" class="btn btn-danger" data-min-role="manager" onclick="deleteFromDetails()"><i data-lucide="trash-2"></i>Delete</button>
+      <button type="button" class="btn" data-min-role="manager" onclick="editFromDetails()"><i data-lucide="pencil"></i>Edit</button>
       <button type="button" class="btn btn-orange" onclick="stockFromDetails('OUT')"><i data-lucide="arrow-up-from-line"></i>Stock out</button>
       <button type="button" class="btn btn-green" onclick="stockFromDetails('IN')"><i data-lucide="arrow-down-to-line"></i>Stock in</button>
     </div>
@@ -1398,7 +1535,7 @@ body.no-animations .reveal { opacity: 1; transform: none; }
       <div class="segmented">
         <button type="button" id="stockType-IN" class="segment IN" onclick="setStockType('IN')"><i data-lucide="arrow-down-to-line"></i>In</button>
         <button type="button" id="stockType-OUT" class="segment OUT" onclick="setStockType('OUT')"><i data-lucide="arrow-up-from-line"></i>Out</button>
-        <button type="button" id="stockType-ADJUST" class="segment ADJUST" onclick="setStockType('ADJUST')"><i data-lucide="sliders-horizontal"></i>Adjust</button>
+        <button type="button" id="stockType-ADJUST" class="segment ADJUST" data-min-role="manager" onclick="setStockType('ADJUST')"><i data-lucide="sliders-horizontal"></i>Adjust</button>
       </div>
       <label class="field">Product<div class="input-wrap"><i data-lucide="package"></i><select id="stockProduct" onchange="updateStockPreview()"></select></div></label>
       <label class="field"><span id="stockQuantityLabel">Quantity</span><div class="input-wrap"><i data-lucide="hash"></i><input type="text" id="stockQuantity" inputmode="numeric" oninput="onlyNumbers(this); updateStockPreview()"></div></label>
@@ -1426,6 +1563,8 @@ const LOGIN_URL = API_BASE_URL + "/api/auth/login";
 const REGISTER_URL = API_BASE_URL + "/api/auth/register";
 const ME_URL = API_BASE_URL + "/api/auth/me";
 const PASSWORD_URL = API_BASE_URL + "/api/auth/password";
+const BUSINESSES_URL = API_BASE_URL + "/api/businesses";
+const INVITATIONS_URL = API_BASE_URL + "/api/invitations";
 
 const LOW_STOCK_LIMIT = 5;
 
@@ -1438,32 +1577,46 @@ let deleteId = null;
 let formDirty = false;
 let detailsId = null;
 let currentPage = "Home";
+let businesses = [];         // businesses I belong to (with my role)
+let myInvitations = [];      // invitations sent to me
+let currentBusinessId = localStorage.getItem("stockwiseBusinessId") || null;
+
+const ROLE_RANK = { owner: 4, admin: 3, manager: 2, staff: 1 };
+const CURRENCY_SYMBOLS = { KZT: "₸", TJS: "смн", UZS: "сўм", KGS: "сом", RUB: "₽", USD: "$", EUR: "€" };
 
 const PAGES = {
   Home: { title: "Home", sub: "Inventory management for small businesses", locked: false },
   Login: { title: "Log in", sub: "", locked: false },
   Register: { title: "Create account", sub: "", locked: false },
-  Dashboard: { title: "Dashboard", sub: "Your stock at a glance", locked: true },
-  Inventory: { title: "Inventory", sub: "Search, edit and manage every item", locked: true },
-  Activity: { title: "Stock activity", sub: "Every stock movement, newest first", locked: true },
-  Reports: { title: "Reports", sub: "What your stock is worth and what needs attention", locked: true },
+  Dashboard: { title: "Dashboard", sub: "Your stock at a glance", locked: true, needsBiz: true },
+  Inventory: { title: "Inventory", sub: "Search, edit and manage every item", locked: true, needsBiz: true },
+  Activity: { title: "Stock activity", sub: "Every stock movement, newest first", locked: true, needsBiz: true },
+  Reports: { title: "Reports", sub: "What your stock is worth and what needs attention", locked: true, needsBiz: true },
   Profile: { title: "Profile", sub: "Your account details", locked: true },
+  Start: { title: "Get started", sub: "Create or join a business", locked: true },
+  Team: { title: "Team", sub: "Members, roles and invitations", locked: true, needsBiz: true },
+  Invitations: { title: "Invitations", sub: "Businesses that invited you", locked: true },
   Settings: { title: "Settings", sub: "Theme, fonts and more", locked: false }
 };
 
 /* ---------------------------------------------------------------------
    Small helpers
    --------------------------------------------------------------------- */
+function currencySymbol() {
+  const business = currentBusiness();
+  return CURRENCY_SYMBOLS[business ? business.currency : "KZT"] || "₸";
+}
+
 function formatMoney(number) {
   // The API sends prices as text ("1500.50"), so convert first.
-  return Number(number || 0).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₸";
+  return Number(number || 0).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + currencySymbol();
 }
 
 function formatShortMoney(number) {
   const n = Number(number || 0);
-  if (n >= 1e9) return (n / 1e9).toFixed(1).replace(".0", "") + "B ₸";
-  if (n >= 1e6) return (n / 1e6).toFixed(1).replace(".0", "") + "M ₸";
-  if (n >= 1e4) return (n / 1e3).toFixed(1).replace(".0", "") + "K ₸";
+  if (n >= 1e9) return (n / 1e9).toFixed(1).replace(".0", "") + "B " + currencySymbol();
+  if (n >= 1e6) return (n / 1e6).toFixed(1).replace(".0", "") + "M " + currencySymbol();
+  if (n >= 1e4) return (n / 1e3).toFixed(1).replace(".0", "") + "K " + currencySymbol();
   return formatMoney(n);
 }
 
@@ -1617,6 +1770,10 @@ async function request(url, options) {
   if (token && url.indexOf(API_BASE_URL + "/api/") === 0 && !isAuthFormUrl(url)) {
     options.headers = Object.assign({}, options.headers, { Authorization: "Bearer " + token });
   }
+  // Inventory data always belongs to one business: tell the server which one.
+  if (currentBusinessId && (url.indexOf(PRODUCTS_URL) === 0 || url.indexOf(MOVEMENTS_URL) === 0)) {
+    options.headers = Object.assign({}, options.headers, { "X-Business-Id": currentBusinessId });
+  }
 
   let response;
   try {
@@ -1639,6 +1796,10 @@ async function request(url, options) {
     const messages = getMessages(body, response.status);
     const error = new Error(messages[0]);
     error.messages = messages;
+    error.status = response.status;
+    if (response.status === 403 && /not a member/i.test(messages[0])) {
+      handleLostBusiness();
+    }
     throw error;
   }
   if (body === null) {
@@ -1670,6 +1831,9 @@ function showPage(name, options) {
   if ((name === "Login" || name === "Register") && isLoggedIn()) {
     name = "Dashboard";
   }
+  if (PAGES[name].needsBiz && isLoggedIn() && !currentBusinessId) {
+    name = "Start";
+  }
 
   for (const page in PAGES) {
     document.getElementById("page" + page).style.display = "none";
@@ -1687,7 +1851,9 @@ function showPage(name, options) {
   if (nav) nav.classList.add("active");
 
   document.getElementById("topTitle").textContent = PAGES[name].title;
-  document.getElementById("topSub").textContent = PAGES[name].sub;
+  document.getElementById("topSub").textContent = PAGES[name].needsBiz && currentBusiness()
+    ? currentBusiness().name + " · " + PAGES[name].sub
+    : PAGES[name].sub;
   document.title = PAGES[name].title + " · StockWise";
   document.body.classList.remove("menu-open");
   closeBell();
@@ -1706,13 +1872,15 @@ function showPage(name, options) {
   if (name === "Activity") loadActivity();
   if (name === "Reports") refreshReports();
   if (name === "Profile") loadProfile();
+  if (name === "Team") loadTeam();
+  if (name === "Invitations" || name === "Start") loadMyInvitations();
   if (name === "Home") observeReveals();
 }
 
 function startNow() {
   if (isLoggedIn()) {
     showPage("Inventory");
-    openModal();
+    if (can("manager")) openModal();
   } else {
     showPage("Register");
   }
@@ -1781,8 +1949,10 @@ function qtyBar(item) {
 }
 
 function rowActions(id) {
-  return "<button class='mini-btn in' title='Stock in' aria-label='Stock in' onclick=\"event.stopPropagation(); openStockModal('" + id + "', 'IN')\"><i data-lucide='arrow-down-to-line'></i></button>" +
-    "<button class='mini-btn out' title='Stock out' aria-label='Stock out' onclick=\"event.stopPropagation(); openStockModal('" + id + "', 'OUT')\"><i data-lucide='arrow-up-from-line'></i></button>" +
+  const stock = "<button class='mini-btn in' title='Stock in' aria-label='Stock in' onclick=\"event.stopPropagation(); openStockModal('" + id + "', 'IN')\"><i data-lucide='arrow-down-to-line'></i></button>" +
+    "<button class='mini-btn out' title='Stock out' aria-label='Stock out' onclick=\"event.stopPropagation(); openStockModal('" + id + "', 'OUT')\"><i data-lucide='arrow-up-from-line'></i></button>";
+  if (!can("manager")) return stock;
+  return stock +
     "<button class='mini-btn edit' title='Edit' aria-label='Edit' onclick=\"event.stopPropagation(); editItem('" + id + "')\"><i data-lucide='pencil'></i></button>" +
     "<button class='mini-btn del' title='Delete' aria-label='Delete' onclick=\"event.stopPropagation(); askDelete('" + id + "')\"><i data-lucide='trash-2'></i></button>";
 }
@@ -2004,6 +2174,14 @@ function showFormError(messages) {
 function openModal() {
   if (!isLoggedIn()) {
     showPage("Login");
+    return;
+  }
+  if (!currentBusinessId) {
+    showPage("Start");
+    return;
+  }
+  if (!can("manager")) {
+    showToast("Only managers and above can add or edit products", "error");
     return;
   }
   editId = null;
@@ -2295,6 +2473,11 @@ async function openStockModal(id, type) {
     showPage("Login");
     return;
   }
+  if (!currentBusinessId) {
+    showPage("Start");
+    return;
+  }
+  if (type === "ADJUST" && !can("manager")) type = "IN";
   if (items.length === 0) await loadProducts();
   if (items.length === 0) {
     showToast("Add a product first", "error");
@@ -2861,7 +3044,7 @@ function markAlertsSeen(rerender) {
   if (rerender) renderBellList();
 }
 
-document.addEventListener("click", function () { closeBell(); });
+document.addEventListener("click", function () { closeBell(); closeBizMenu(); });
 
 /* ---------------------------------------------------------------------
    Profile
@@ -3147,6 +3330,7 @@ async function login(event) {
     document.getElementById("loginPassword").value = "";
     clearAuthMessage("loginMessage");
     updateAuthUI();
+    await loadBusinesses();
     showPage("Dashboard");
     showToast("Welcome back, " + (localStorage.getItem("stockwiseUser") || "friend") + "!", "success");
   } catch (error) {
@@ -3177,6 +3361,7 @@ async function register(event) {
     showStrength("", "registerStrength");
     clearAuthMessage("registerMessage");
     updateAuthUI();
+    await loadBusinesses();
     showPage("Dashboard");
     showToast("Account created. Welcome to StockWise, " + name + "!", "success");
   } catch (error) {
@@ -3186,10 +3371,14 @@ async function register(event) {
 }
 
 function clearSession() {
-  ["stockwiseToken", "stockwiseUser", "stockwiseEmail", "stockwiseUserId"].forEach(function (key) { localStorage.removeItem(key); });
+  ["stockwiseToken", "stockwiseUser", "stockwiseEmail", "stockwiseUserId", "stockwiseBusinessId"].forEach(function (key) { localStorage.removeItem(key); });
   items = [];
   activity = [];
   recentMoves = [];
+  businesses = [];
+  myInvitations = [];
+  currentBusinessId = null;
+  applyBusinessUI();
 }
 
 function updateAuthUI() {
@@ -3289,11 +3478,418 @@ function observeReveals() {
 }
 
 /* ---------------------------------------------------------------------
+   Businesses, roles and the business switcher
+   --------------------------------------------------------------------- */
+function currentBusiness() {
+  for (let i = 0; i < businesses.length; i++) {
+    if (businesses[i].id === currentBusinessId) return businesses[i];
+  }
+  return null;
+}
+
+function currentRole() {
+  const business = currentBusiness();
+  return business ? business.role : null;
+}
+
+// can("manager") is true for manager, admin and owner.
+function can(minimumRole) {
+  return (ROLE_RANK[currentRole()] || 0) >= ROLE_RANK[minimumRole];
+}
+
+// Names go inside onclick="..." so keep only letters, numbers, spaces, dots and dashes.
+function safeName(name) {
+  return String(name || "").replace(/[^\p{L}\p{N} .\-_]/gu, "");
+}
+
+function roleChip(role) {
+  return "<span class='role " + escapeHtml(role) + "'>" + escapeHtml(role) + "</span>";
+}
+
+function setCurrentBusiness(id) {
+  currentBusinessId = id;
+  if (id) localStorage.setItem("stockwiseBusinessId", id);
+  else localStorage.removeItem("stockwiseBusinessId");
+}
+
+async function loadBusinesses() {
+  if (!isLoggedIn()) return false;
+  try {
+    const result = await request(BUSINESSES_URL);
+    businesses = Array.isArray(result.data) ? result.data : [];
+  } catch (error) {
+    showToast("Could not load your businesses: " + error.message, "error");
+    return false;
+  }
+  if (!currentBusiness()) {
+    setCurrentBusiness(businesses.length ? businesses[0].id : null);
+  }
+  applyBusinessUI();
+  loadMyInvitations();
+  return true;
+}
+
+function applyBusinessUI() {
+  const business = currentBusiness();
+  document.getElementById("bizName").textContent = business ? business.name : "No business yet";
+  document.getElementById("bizRole").textContent = business ? business.role.charAt(0).toUpperCase() + business.role.slice(1) + " · " + business.memberCount + (business.memberCount === 1 ? " member" : " members") : "Create or join one";
+  document.getElementById("bizLogo").textContent = business ? initials(business.name) : "+";
+  document.getElementById("navTeam").style.display = business ? "" : "none";
+
+  // Hide buttons this role is not allowed to use (the server checks again anyway).
+  document.querySelectorAll("[data-min-role]").forEach(function (element) {
+    element.style.display = can(element.getAttribute("data-min-role")) ? "" : "none";
+  });
+  document.querySelectorAll(".currencyLabel").forEach(function (element) {
+    element.textContent = currencySymbol();
+  });
+}
+
+function toggleBizMenu(event) {
+  event.stopPropagation();
+  const menu = document.getElementById("bizMenu");
+  if (menu.classList.contains("open")) {
+    closeBizMenu();
+    return;
+  }
+  let html = "<div class='dropdown-head'><b>Your businesses</b></div>";
+  businesses.forEach(function (b) {
+    html += "<button class='biz-item' onclick=\"switchBusiness('" + escapeHtml(b.id) + "')\"><div class='biz-logo'>" + escapeHtml(initials(b.name)) + "</div>";
+    html += "<div class='biz-text'><b>" + escapeHtml(b.name) + "</b><span>" + escapeHtml(b.role) + "</span></div>" + (b.id === currentBusinessId ? "<i data-lucide='check'></i>" : "") + "</button>";
+  });
+  if (businesses.length === 0) html += "<div class='empty-mini' style='color:var(--muted)'>You are not in a business yet.</div>";
+  html += "<div class='dropdown-foot' style='display:grid;gap:6px'>";
+  html += "<button class='btn btn-sm btn-block' onclick=\"closeBizMenu(); showPage('Start')\"><i data-lucide='plus'></i>Create new business</button>";
+  html += "<button class='btn btn-sm btn-block btn-ghost' onclick=\"closeBizMenu(); showPage('Invitations')\"><i data-lucide='mail'></i>Join with an invitation</button></div>";
+  menu.innerHTML = html;
+  menu.classList.add("open");
+  drawIcons();
+}
+
+function closeBizMenu() {
+  const menu = document.getElementById("bizMenu");
+  if (menu) menu.classList.remove("open");
+}
+
+function resetBusinessData() {
+  items = [];
+  activity = [];
+  recentMoves = [];
+  lastUnseen = 0;
+}
+
+// Open a business (after creating / joining one) and go to its dashboard.
+function enterBusiness(id) {
+  setCurrentBusiness(id);
+  resetBusinessData();
+  applyBusinessUI();
+  showPage("Dashboard");
+}
+
+function switchBusiness(id) {
+  closeBizMenu();
+  if (id === currentBusinessId) return;
+  setCurrentBusiness(id);
+  resetBusinessData();
+  applyBusinessUI();
+  showPage("Dashboard");
+  const business = currentBusiness();
+  if (business) showToast("Switched to " + business.name, "info");
+}
+
+let lostBusinessHandled = false;
+function handleLostBusiness() {
+  if (lostBusinessHandled) return;
+  lostBusinessHandled = true;
+  showToast("You no longer have access to that business", "error");
+  setCurrentBusiness(null);
+  resetBusinessData();
+  loadBusinesses().then(function () {
+    lostBusinessHandled = false;
+    showPage("Dashboard");
+  });
+}
+
+async function createBusiness(event) {
+  event.preventDefault();
+  const name = document.getElementById("newBizName").value.trim();
+  if (name.length < 2) {
+    showAuthMessage("newBizMessage", ["Please enter a business name (at least 2 characters)."], "error");
+    return;
+  }
+  setBusy("newBizButton", true, "Creating…");
+  try {
+    const result = await request(BUSINESSES_URL, jsonOptions("POST", { name: name, currency: document.getElementById("newBizCurrency").value }));
+    document.getElementById("newBizName").value = "";
+    clearAuthMessage("newBizMessage");
+    await loadBusinesses();
+    enterBusiness(result.data.id);
+    showToast(name + " is ready. You are the owner.", "success");
+  } catch (error) {
+    showAuthMessage("newBizMessage", error.messages || [error.message], "error");
+  }
+  setBusy("newBizButton", false, "Create business");
+}
+
+/* ---------------------------------------------------------------------
+   Invitations sent to me
+   --------------------------------------------------------------------- */
+async function loadMyInvitations(showMessage) {
+  if (!isLoggedIn()) return;
+  try {
+    const result = await request(INVITATIONS_URL + "/mine");
+    myInvitations = Array.isArray(result.data) ? result.data : [];
+    if (showMessage) showToast("Invitations refreshed", "success");
+  } catch (error) {
+    myInvitations = [];
+  }
+  const badge = document.getElementById("navInviteBadge");
+  badge.textContent = myInvitations.length;
+  badge.style.display = myInvitations.length > 0 ? "inline-block" : "none";
+  renderInvitations("invitationList", true);
+  renderInvitations("startInvites", false);
+}
+
+function renderInvitations(containerId, bigEmpty) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  if (myInvitations.length === 0) {
+    box.innerHTML = bigEmpty
+      ? "<div class='empty glass'><div class='empty-icon'><i data-lucide='mail-open'></i></div><h3>No invitations</h3><p>When a business invites <b>" + escapeHtml(localStorage.getItem("stockwiseEmail") || "your email") + "</b>, it will show up here.</p></div>"
+      : "<div class='empty-mini' style='color:var(--muted)'>No invitations for " + escapeHtml(localStorage.getItem("stockwiseEmail") || "your email") + " yet. Ask the business owner to invite this exact email.</div>";
+    drawIcons();
+    return;
+  }
+  let html = "";
+  myInvitations.forEach(function (inv, i) {
+    const bizName = inv.business ? inv.business.name : "A business";
+    html += "<div class='invite-card glass' style='animation-delay:" + i * 0.06 + "s'><div class='biz-logo' style='width:48px;height:48px;font-size:1rem;border-radius:14px'>" + escapeHtml(initials(bizName)) + "</div>";
+    html += "<div class='list-main'><b style='font-size:1.02rem'>" + escapeHtml(bizName) + "</b><span>" + escapeHtml(inv.invitedBy ? inv.invitedBy.name : "Someone") + " invited you as " + roleChip(inv.role) + " · " + timeAgo(inv.createdAt) + "</span></div>";
+    html += "<div class='actions'><button class='btn btn-ghost btn-sm' onclick=\"declineInvitation('" + escapeHtml(inv.id) + "')\">Decline</button>";
+    html += "<button class='btn btn-primary btn-sm' onclick=\"acceptInvitation('" + escapeHtml(inv.id) + "')\"><i data-lucide='check'></i>Join</button></div></div>";
+  });
+  box.innerHTML = html;
+  drawIcons();
+}
+
+async function acceptInvitation(id) {
+  try {
+    const result = await request(INVITATIONS_URL + "/" + encodeURIComponent(id) + "/accept", { method: "POST" });
+    await loadBusinesses();
+    enterBusiness(result.data.businessId);
+    showToast("Welcome to the team!", "success");
+  } catch (error) {
+    showToast(error.message, "error");
+    loadMyInvitations();
+  }
+}
+
+async function declineInvitation(id) {
+  if (!confirm("Decline this invitation?")) return;
+  try {
+    await request(INVITATIONS_URL + "/" + encodeURIComponent(id) + "/decline", { method: "POST" });
+    showToast("Invitation declined", "info");
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+  loadMyInvitations();
+}
+
+/* ---------------------------------------------------------------------
+   Team page
+   --------------------------------------------------------------------- */
+function businessUrl(path) {
+  return BUSINESSES_URL + "/" + encodeURIComponent(currentBusinessId) + (path || "");
+}
+
+async function loadTeam(showMessage) {
+  const business = currentBusiness();
+  if (!business) return;
+  document.getElementById("teamSubtitle").textContent = "People who can see and work in " + business.name + ". You are " + business.role + ".";
+  document.getElementById("bizNameInput").value = business.name;
+  document.getElementById("bizCurrencyInput").value = business.currency || "KZT";
+  document.getElementById("bizNameInput").disabled = !can("admin");
+  document.getElementById("bizCurrencyInput").disabled = !can("admin");
+  document.getElementById("leaveRow").style.display = business.role === "owner" ? "none" : "";
+  document.getElementById("deleteBizConfirm").value = "";
+  clearAuthMessage("bizMessage");
+  applyBusinessUI();
+
+  try {
+    const result = await request(businessUrl("/members"));
+    renderMembers(result.data);
+    if (showMessage) showToast("Team refreshed", "success");
+  } catch (error) {
+    document.getElementById("memberList").innerHTML = "<div class='error-box'><span>" + escapeHtml(error.message) + "</span></div>";
+  }
+  if (can("admin")) loadPendingInvites();
+}
+
+function renderMembers(data) {
+  const roleOptions = data.assignableRoles.slice();
+  document.getElementById("inviteRole").innerHTML = roleOptions.map(function (r) {
+    return "<option value='" + r + "'" + (r === "staff" ? " selected" : "") + ">" + r.charAt(0).toUpperCase() + r.slice(1) + "</option>";
+  }).join("");
+  document.getElementById("memberCount").textContent = data.members.length + (data.members.length === 1 ? " member" : " members");
+
+  let html = "";
+  data.members.forEach(function (m) {
+    html += "<div class='member-row'><div class='avatar'>" + escapeHtml(initials(m.user.name)) + "</div>";
+    html += "<div class='list-main'><b>" + escapeHtml(m.user.name) + (m.isMe ? " <span class='muted'>(you)</span>" : "") + "</b><span>" + escapeHtml(m.user.email) + " · joined " + formatDate(m.joinedAt).slice(0, 10) + "</span></div>";
+    if (m.canManage) {
+      const options = [m.role].concat(roleOptions.filter(function (r) { return r !== m.role; }));
+      if (data.myRole === "owner") options.push("owner");
+      html += "<select aria-label='Role' onchange=\"changeMemberRole('" + escapeHtml(m.id) + "', this, '" + safeName(m.user.name) + "')\">";
+      html += options.map(function (r) { return "<option value='" + r + "'>" + (r === "owner" ? "Make owner (hand over)" : r.charAt(0).toUpperCase() + r.slice(1)) + "</option>"; }).join("");
+      html += "</select><button class='mini-btn del' title='Remove from team' onclick=\"removeMember('" + escapeHtml(m.id) + "', '" + safeName(m.user.name) + "')\"><i data-lucide='user-x'></i></button>";
+    } else {
+      html += roleChip(m.role);
+    }
+    html += "</div>";
+  });
+  document.getElementById("memberList").innerHTML = html;
+  drawIcons();
+}
+
+async function changeMemberRole(memberId, select, name) {
+  const role = select.value;
+  if (role === "owner" && !confirm("Make " + name + " the owner? You will become an admin and cannot undo this yourself.")) {
+    loadTeam();
+    return;
+  }
+  try {
+    const result = await request(businessUrl("/members/" + encodeURIComponent(memberId)), jsonOptions("PUT", { role: role }));
+    showToast(result.message, "success");
+    if (role === "owner") await loadBusinesses();
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+  loadTeam();
+}
+
+async function removeMember(memberId, name) {
+  if (!confirm("Remove " + name + " from this business? They will lose access right away.")) return;
+  try {
+    await request(businessUrl("/members/" + encodeURIComponent(memberId)), { method: "DELETE" });
+    showToast(name + " was removed", "success");
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+  loadTeam();
+}
+
+async function loadPendingInvites() {
+  const box = document.getElementById("pendingInvites");
+  try {
+    const result = await request(businessUrl("/invitations"));
+    const list = result.data || [];
+    let html = list.length === 0 ? "<div class='empty-mini' style='color:var(--muted)'>No pending invitations.</div>" : "";
+    list.forEach(function (inv) {
+      html += "<div class='member-row'><div class='list-main'><b>" + escapeHtml(inv.email) + "</b><span>" + roleChip(inv.role) + " · sent " + timeAgo(inv.createdAt) + "</span></div>";
+      html += "<button class='btn btn-ghost btn-sm' onclick=\"cancelInvitation('" + escapeHtml(inv.id) + "')\">Cancel</button></div>";
+    });
+    box.innerHTML = html;
+  } catch (error) {
+    box.innerHTML = "<div class='error-box'><span>" + escapeHtml(error.message) + "</span></div>";
+  }
+}
+
+async function inviteMember(event) {
+  event.preventDefault();
+  const email = document.getElementById("inviteEmail").value.trim();
+  if (!isEmail(email)) {
+    showAuthMessage("inviteMessage", ["Please enter a valid email address."], "error");
+    return;
+  }
+  setBusy("inviteButton", true, "Sending…");
+  try {
+    const result = await request(businessUrl("/invitations"), jsonOptions("POST", { email: email, role: document.getElementById("inviteRole").value }));
+    document.getElementById("inviteEmail").value = "";
+    showAuthMessage("inviteMessage", [result.message], "success");
+    loadPendingInvites();
+  } catch (error) {
+    showAuthMessage("inviteMessage", error.messages || [error.message], "error");
+  }
+  setBusy("inviteButton", false, "Send invitation");
+}
+
+async function cancelInvitation(id) {
+  try {
+    await request(businessUrl("/invitations/" + encodeURIComponent(id)), { method: "DELETE" });
+    showToast("Invitation cancelled", "info");
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+  loadPendingInvites();
+}
+
+async function saveBusiness(event) {
+  event.preventDefault();
+  setBusy("bizSaveButton", true, "Saving…");
+  try {
+    const result = await request(businessUrl(), jsonOptions("PUT", {
+      name: document.getElementById("bizNameInput").value.trim(),
+      currency: document.getElementById("bizCurrencyInput").value
+    }));
+    const business = currentBusiness();
+    business.name = result.data.name;
+    business.currency = result.data.currency;
+    applyBusinessUI();
+    showItems();
+    showAuthMessage("bizMessage", ["Business settings saved."], "success");
+  } catch (error) {
+    showAuthMessage("bizMessage", error.messages || [error.message], "error");
+  }
+  setBusy("bizSaveButton", false, "Save");
+}
+
+async function leaveBusiness() {
+  const business = currentBusiness();
+  if (!business || !confirm("Leave " + business.name + "?")) return;
+  try {
+    await request(businessUrl("/leave"), { method: "POST" });
+    setCurrentBusiness(null);
+    resetBusinessData();
+    await loadBusinesses();
+    showToast("You left " + business.name, "info");
+    showPage("Dashboard");
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
+
+async function deleteBusiness() {
+  const business = currentBusiness();
+  const typed = document.getElementById("deleteBizConfirm").value;
+  if (!business) return;
+  if (typed !== business.name) {
+    showToast("Type the business name exactly to confirm", "error");
+    return;
+  }
+  if (!confirm("Really delete " + business.name + " and ALL its data? This cannot be undone.")) return;
+  try {
+    await request(businessUrl(), jsonOptions("DELETE", { confirmName: typed }));
+    setCurrentBusiness(null);
+    resetBusinessData();
+    await loadBusinesses();
+    showToast(business.name + " was deleted", "info");
+    showPage("Dashboard");
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
+
+/* ---------------------------------------------------------------------
    Start
    --------------------------------------------------------------------- */
 applySettings();
 updateAuthUI();
-showPage(isLoggedIn() ? "Dashboard" : "Home");
+applyBusinessUI();
+if (isLoggedIn()) {
+  loadBusinesses().then(function () { showPage("Dashboard"); });
+} else {
+  showPage("Home");
+}
 drawIcons();
 </script>
 </body>

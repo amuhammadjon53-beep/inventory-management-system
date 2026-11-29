@@ -4,9 +4,12 @@ const Product = require("../models/Product");
 const ProductImage = require("../models/ProductImage");
 const StockMovement = require("../models/StockMovement");
 const authMiddleware = require("../middleware/authMiddleware");
+const { requireBusiness, requireRole } = require("../middleware/businessMiddleware");
 
 const router = express.Router();
-router.use(authMiddleware);
+// Every route: must be logged in AND a member of the business in the X-Business-Id header.
+// req.businessId is then used in every query, so one business can never see another's data.
+router.use(authMiddleware, requireBusiness);
 
 // Fields the client is allowed to send when creating / editing a product.
 const EDITABLE_FIELDS = ["name", "category", "price", "quantity", "lowStock", "sku", "description"];
@@ -53,12 +56,12 @@ function pickEditable(body) {
     return { ...body };
 }
 
-// Find a product that is not deleted, or throw 404.
-async function findActiveProduct(id) {
+// Find a product of this business that is not deleted, or throw 404.
+async function findActiveProduct(id, businessId) {
     if (!mongoose.Types.ObjectId.isValid(id)) {
         throw httpError(400, "Invalid product id");
     }
-    const product = await Product.findOne({ _id: id, deletedAt: null });
+    const product = await Product.findOne({ _id: id, business: businessId, deletedAt: null });
     if (!product) {
         throw httpError(404, "Product not found");
     }
@@ -67,6 +70,7 @@ async function findActiveProduct(id) {
 
 function recordMovement(product, fields, req) {
     return StockMovement.create({
+        business: req.businessId,
         product: product._id,
         productName: product.name,
         user: currentUserId(req),
@@ -105,7 +109,7 @@ function parseDataUrl(dataUrl, maxBytes, label) {
 // GET all products (deleted ones are hidden)
 router.get("/", async (req, res) => {
     try {
-        const products = await Product.find({ deletedAt: null }).sort({ createdAt: 1 });
+        const products = await Product.find({ business: req.businessId, deletedAt: null }).sort({ createdAt: 1 });
         send(res, 200, "Products retrieved successfully", products);
     } catch (error) {
         handleError(res, error, "Failed to retrieve products");
@@ -115,19 +119,19 @@ router.get("/", async (req, res) => {
 // GET one product
 router.get("/:id", async (req, res) => {
     try {
-        const product = await findActiveProduct(req.params.id);
+        const product = await findActiveProduct(req.params.id, req.businessId);
         send(res, 200, "Product retrieved successfully", product);
     } catch (error) {
         handleError(res, error, "Failed to retrieve product");
     }
 });
 
-// POST a new product
-router.post("/", async (req, res) => {
+// POST a new product (manager or higher)
+router.post("/", requireRole("manager"), async (req, res) => {
     try {
         const fields = pickEditable(req.body);
         const userId = currentUserId(req);
-        const newProduct = new Product({ ...fields, createdBy: userId, updatedBy: userId });
+        const newProduct = new Product({ ...fields, business: req.businessId, createdBy: userId, updatedBy: userId });
         const savedProduct = await newProduct.save();
 
         if (savedProduct.quantity > 0) {
@@ -146,11 +150,11 @@ router.post("/", async (req, res) => {
     }
 });
 
-// PUT update an existing product
-router.put("/:id", async (req, res) => {
+// PUT update an existing product (manager or higher)
+router.put("/:id", requireRole("manager"), async (req, res) => {
     try {
         const fields = pickEditable(req.body);
-        const product = await findActiveProduct(req.params.id);
+        const product = await findActiveProduct(req.params.id, req.businessId);
         const quantityBefore = product.quantity;
 
         product.set(fields);
@@ -174,10 +178,10 @@ router.put("/:id", async (req, res) => {
     }
 });
 
-// DELETE a product (soft delete so it can be restored with "Undo")
-router.delete("/:id", async (req, res) => {
+// DELETE a product (soft delete so it can be restored with "Undo") (manager or higher)
+router.delete("/:id", requireRole("manager"), async (req, res) => {
     try {
-        const product = await findActiveProduct(req.params.id);
+        const product = await findActiveProduct(req.params.id, req.businessId);
         product.deletedAt = new Date();
         product.updatedBy = currentUserId(req);
         await product.save();
@@ -187,13 +191,13 @@ router.delete("/:id", async (req, res) => {
     }
 });
 
-// POST restore a deleted product
-router.post("/:id/restore", async (req, res) => {
+// POST restore a deleted product (manager or higher)
+router.post("/:id/restore", requireRole("manager"), async (req, res) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             throw httpError(400, "Invalid product id");
         }
-        const product = await Product.findOne({ _id: req.params.id, deletedAt: { $ne: null } });
+        const product = await Product.findOne({ _id: req.params.id, business: req.businessId, deletedAt: { $ne: null } });
         if (!product) {
             throw httpError(404, "Deleted product not found");
         }
@@ -213,7 +217,7 @@ router.post("/:id/restore", async (req, res) => {
 // GET the full-size photo as a data URL
 router.get("/:id/image", async (req, res) => {
     try {
-        const product = await findActiveProduct(req.params.id);
+        const product = await findActiveProduct(req.params.id, req.businessId);
         const image = await ProductImage.findOne({ product: product._id });
         if (!image) {
             throw httpError(404, "This product has no photo");
@@ -228,10 +232,10 @@ router.get("/:id/image", async (req, res) => {
     }
 });
 
-// PUT upload / replace the photo.  Body: { image: "data:image/jpeg;base64,...", thumbnail: "data:..." }
-router.put("/:id/image", async (req, res) => {
+// PUT upload / replace the photo (manager or higher).  Body: { image: "data:image/jpeg;base64,...", thumbnail: "data:..." }
+router.put("/:id/image", requireRole("manager"), async (req, res) => {
     try {
-        const product = await findActiveProduct(req.params.id);
+        const product = await findActiveProduct(req.params.id, req.businessId);
         const { image, thumbnail } = req.body || {};
 
         const full = parseDataUrl(image, ProductImage.MAX_IMAGE_BYTES, "Image");
@@ -260,10 +264,10 @@ router.put("/:id/image", async (req, res) => {
     }
 });
 
-// DELETE the photo
-router.delete("/:id/image", async (req, res) => {
+// DELETE the photo (manager or higher)
+router.delete("/:id/image", requireRole("manager"), async (req, res) => {
     try {
-        const product = await findActiveProduct(req.params.id);
+        const product = await findActiveProduct(req.params.id, req.businessId);
         await ProductImage.deleteOne({ product: product._id });
         product.thumbnail = undefined;
         product.hasImage = false;
@@ -291,6 +295,9 @@ router.post("/:id/stock", async (req, res) => {
         if (!Number.isSafeInteger(quantity) || quantity < 0) {
             throw httpError(400, "Quantity must be a whole number of 0 or more");
         }
+        if (type === "ADJUST" && req.role === "staff") {
+            throw httpError(403, "Staff can record stock in and out. Ask a manager to adjust stock.");
+        }
         if (type !== "ADJUST" && quantity === 0) {
             throw httpError(400, "Quantity must be more than 0");
         }
@@ -298,20 +305,20 @@ router.post("/:id/stock", async (req, res) => {
             throw httpError(400, "Reason and note must be text");
         }
 
-        const product = await findActiveProduct(req.params.id);
+        const product = await findActiveProduct(req.params.id, req.businessId);
         const userId = currentUserId(req);
         let updated;
 
         // Atomic updates, so two people changing stock at the same time can't break the numbers.
         if (type === "IN") {
             updated = await Product.findOneAndUpdate(
-                { _id: product._id, deletedAt: null },
+                { _id: product._id, business: req.businessId, deletedAt: null },
                 { $inc: { quantity }, $set: { updatedBy: userId } },
                 { returnDocument: "after" }
             );
         } else if (type === "OUT") {
             updated = await Product.findOneAndUpdate(
-                { _id: product._id, deletedAt: null, quantity: { $gte: quantity } },
+                { _id: product._id, business: req.businessId, deletedAt: null, quantity: { $gte: quantity } },
                 { $inc: { quantity: -quantity }, $set: { updatedBy: userId } },
                 { returnDocument: "after" }
             );
@@ -320,7 +327,7 @@ router.post("/:id/stock", async (req, res) => {
             }
         } else {
             updated = await Product.findOneAndUpdate(
-                { _id: product._id, deletedAt: null },
+                { _id: product._id, business: req.businessId, deletedAt: null },
                 { $set: { quantity, updatedBy: userId } },
                 { returnDocument: "after" }
             );
@@ -355,7 +362,7 @@ router.get("/:id/movements", async (req, res) => {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             throw httpError(400, "Invalid product id");
         }
-        const movements = await StockMovement.find({ product: req.params.id })
+        const movements = await StockMovement.find({ product: req.params.id, business: req.businessId })
             .populate("user", "name")
             .sort({ createdAt: -1 })
             .limit(100);

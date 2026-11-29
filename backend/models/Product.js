@@ -50,6 +50,13 @@ const productSchema = new mongoose.Schema({
       message: "Low stock threshold must be a whole number"
     }
   },
+  // The business this product belongs to. Every query filters by it.
+  // (Not "required" so products created before businesses existed still load;
+  //  run scripts/migrate-to-businesses.js once to give them a business.)
+  business: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Business"
+  },
   // Optional product code, e.g. "EL-001" or a barcode number.
   sku: {
     type: String,
@@ -102,7 +109,7 @@ const productSchema = new mongoose.Schema({
   }
 });
 
-productSchema.index({ deletedAt: 1 });
+productSchema.index({ business: 1, deletedAt: 1 });
 
 module.exports = mongoose.model("Product", productSchema);
 module.exports.categories = categories;

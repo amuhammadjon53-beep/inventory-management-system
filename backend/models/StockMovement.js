@@ -7,6 +7,10 @@ const mongoose = require("mongoose");
 const MOVEMENT_TYPES = ["IN", "OUT", "ADJUST"];
 
 const stockMovementSchema = new mongoose.Schema({
+  business: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Business"
+  },
   product: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Product",
@@ -72,7 +76,7 @@ const stockMovementSchema = new mongoose.Schema({
 });
 
 stockMovementSchema.index({ product: 1, createdAt: -1 });
-stockMovementSchema.index({ createdAt: -1 });
+stockMovementSchema.index({ business: 1, createdAt: -1 });
 
 module.exports = mongoose.model("StockMovement", stockMovementSchema);
 module.exports.MOVEMENT_TYPES = MOVEMENT_TYPES;
