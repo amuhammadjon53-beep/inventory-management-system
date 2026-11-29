@@ -1036,6 +1036,7 @@ body.no-animations .reveal { opacity: 1; transform: none; }
             <div id="loginMessage"></div>
             <button type="submit" id="loginButton" class="btn btn-primary btn-block btn-lg"><span>Log in</span><i data-lucide="arrow-right"></i></button>
           </form>
+          <div class="auth-switch" style="margin-top:12px"><a href="#" onclick="showPage('Forgot'); return false;">Forgot your password?</a></div>
           <div class="auth-switch">No account yet? <a href="#" onclick="showPage('Register'); return false;">Create one</a></div>
         </div>
       </div>
@@ -1070,6 +1071,50 @@ body.no-animations .reveal { opacity: 1; transform: none; }
             <button type="submit" id="registerButton" class="btn btn-primary btn-block btn-lg"><span>Create account</span><i data-lucide="sparkles"></i></button>
           </form>
           <div class="auth-switch">Already have an account? <a href="#" onclick="showPage('Login'); return false;">Log in</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FORGOT PASSWORD ============================ -->
+    <section id="pageForgot" class="page" style="display:none">
+      <div class="auth-wrap">
+        <div class="auth-card glass">
+          <div class="brand-logo"><i data-lucide="key-round"></i></div>
+          <h1>Forgot password?</h1>
+          <p>Enter your email and we will send you a link to choose a new password.</p>
+          <form onsubmit="forgotPassword(event)" novalidate>
+            <label class="field">Email
+              <div class="input-wrap"><i data-lucide="mail"></i><input type="email" id="forgotEmail" autocomplete="email" placeholder="you@company.com"></div>
+            </label>
+            <div id="forgotMessage"></div>
+            <button type="submit" id="forgotButton" class="btn btn-primary btn-block btn-lg"><span>Send reset link</span><i data-lucide="send"></i></button>
+          </form>
+          <div class="auth-switch"><a href="#" onclick="showPage('Login'); return false;">Back to log in</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ RESET PASSWORD ============================ -->
+    <section id="pageReset" class="page" style="display:none">
+      <div class="auth-wrap">
+        <div class="auth-card glass">
+          <div class="brand-logo"><i data-lucide="lock-keyhole"></i></div>
+          <h1>Choose a new password</h1>
+          <p>Use at least 12 characters.</p>
+          <form onsubmit="resetPassword(event)" novalidate>
+            <label class="field">New password
+              <div class="input-wrap"><i data-lucide="lock"></i><input type="password" id="resetNewPassword" class="has-eye" autocomplete="new-password" oninput="showStrength(this.value, 'resetStrength')">
+                <button type="button" class="eye-btn" aria-label="Show or hide password" onclick="togglePassword('resetNewPassword', this)"><i data-lucide="eye"></i></button>
+              </div>
+              <div class="strength"><i id="resetStrength"></i></div>
+            </label>
+            <label class="field">Confirm new password
+              <div class="input-wrap"><i data-lucide="lock"></i><input type="password" id="resetConfirm" autocomplete="new-password"></div>
+            </label>
+            <div id="resetMessage"></div>
+            <button type="submit" id="resetButton" class="btn btn-primary btn-block btn-lg"><span>Save new password</span><i data-lucide="check"></i></button>
+          </form>
+          <div class="auth-switch"><a href="#" onclick="showPage('Login'); return false;">Back to log in</a></div>
         </div>
       </div>
     </section>
@@ -1556,13 +1601,18 @@ body.no-animations .reveal { opacity: 1; transform: none; }
 /* =====================================================================
    StockWise frontend
    ===================================================================== */
-const API_BASE_URL = "http://localhost:3000";
+// When the website is opened from the server (http://localhost:3000 or your domain) it uses that same address.
+// When the file is opened directly from the computer (file://...) it falls back to the local server.
+const API_BASE_URL = window.STOCKWISE_API_URL ||
+  (location.protocol === "http:" || location.protocol === "https:" ? location.origin : "http://localhost:3000");
 const PRODUCTS_URL = API_BASE_URL + "/api/products";
 const MOVEMENTS_URL = API_BASE_URL + "/api/movements";
 const LOGIN_URL = API_BASE_URL + "/api/auth/login";
 const REGISTER_URL = API_BASE_URL + "/api/auth/register";
 const ME_URL = API_BASE_URL + "/api/auth/me";
 const PASSWORD_URL = API_BASE_URL + "/api/auth/password";
+const FORGOT_URL = API_BASE_URL + "/api/auth/forgot-password";
+const RESET_URL = API_BASE_URL + "/api/auth/reset-password";
 const BUSINESSES_URL = API_BASE_URL + "/api/businesses";
 const INVITATIONS_URL = API_BASE_URL + "/api/invitations";
 
@@ -1588,6 +1638,8 @@ const PAGES = {
   Home: { title: "Home", sub: "Inventory management for small businesses", locked: false },
   Login: { title: "Log in", sub: "", locked: false },
   Register: { title: "Create account", sub: "", locked: false },
+  Forgot: { title: "Forgot password", sub: "", locked: false },
+  Reset: { title: "Choose a new password", sub: "", locked: false },
   Dashboard: { title: "Dashboard", sub: "Your stock at a glance", locked: true, needsBiz: true },
   Inventory: { title: "Inventory", sub: "Search, edit and manage every item", locked: true, needsBiz: true },
   Activity: { title: "Stock activity", sub: "Every stock movement, newest first", locked: true, needsBiz: true },
@@ -1761,7 +1813,7 @@ function getMessages(body, status) {
 }
 
 function isAuthFormUrl(url) {
-  return url === LOGIN_URL || url === REGISTER_URL;
+  return url === LOGIN_URL || url === REGISTER_URL || url === FORGOT_URL || url === RESET_URL;
 }
 
 async function request(url, options) {
@@ -3123,7 +3175,9 @@ async function changePassword(event) {
   }
   setBusy("passwordSaveButton", true, "Updating…");
   try {
-    await request(PASSWORD_URL, jsonOptions("PUT", { currentPassword: current, newPassword: next }));
+    const result = await request(PASSWORD_URL, jsonOptions("PUT", { currentPassword: current, newPassword: next }));
+    // Other devices are logged out; this one gets a fresh login token.
+    if (result.token) localStorage.setItem("stockwiseToken", result.token);
     ["currentPassword", "newPassword", "confirmNewPassword"].forEach(function (id) { document.getElementById(id).value = ""; });
     showStrength("", "newStrength");
     showAuthMessage("passwordMessage", ["Password changed."], "success");
@@ -3880,12 +3934,71 @@ async function deleteBusiness() {
 }
 
 /* ---------------------------------------------------------------------
+   Forgot / reset password
+   --------------------------------------------------------------------- */
+let resetToken = null;
+
+async function forgotPassword(event) {
+  event.preventDefault();
+  const email = document.getElementById("forgotEmail").value.trim();
+  if (!isEmail(email)) return showAuthMessage("forgotMessage", ["Please enter a valid email address."], "error");
+  setBusy("forgotButton", true, "Sending…");
+  try {
+    const result = await request(FORGOT_URL, jsonOptions("POST", { email: email }));
+    showAuthMessage("forgotMessage", [result.message, "Check your inbox (and spam folder). The link works for 30 minutes."], "success");
+  } catch (error) {
+    showAuthMessage("forgotMessage", error.messages || [error.message], "error");
+  }
+  setBusy("forgotButton", false, "Send reset link");
+}
+
+async function resetPassword(event) {
+  event.preventDefault();
+  const password = document.getElementById("resetNewPassword").value;
+  const confirmPassword = document.getElementById("resetConfirm").value;
+  const problems = [];
+  if (!resetToken) problems.push("This page needs the link from the reset email.");
+  if (password.length < 12) problems.push("Password must be at least 12 characters.");
+  if (password !== confirmPassword) problems.push("Passwords do not match.");
+  if (problems.length) return showAuthMessage("resetMessage", problems, "error");
+
+  setBusy("resetButton", true, "Saving…");
+  try {
+    const result = await request(RESET_URL, jsonOptions("POST", { token: resetToken, password: password }));
+    resetToken = null;
+    document.getElementById("resetNewPassword").value = "";
+    document.getElementById("resetConfirm").value = "";
+    showPage("Login");
+    showAuthMessage("loginMessage", [result.message], "success");
+  } catch (error) {
+    showAuthMessage("resetMessage", error.messages || [error.message], "error");
+  }
+  setBusy("resetButton", false, "Save new password");
+}
+
+// A reset link looks like https://site/?reset=TOKEN — read it once, then remove it from the address bar.
+function readResetLink() {
+  const params = new URLSearchParams(location.search);
+  const token = params.get("reset");
+  if (!token) return false;
+  resetToken = token;
+  history.replaceState(null, "", location.pathname);
+  if (isLoggedIn()) {
+    clearSession();
+    updateAuthUI();
+  }
+  return true;
+}
+
+/* ---------------------------------------------------------------------
    Start
    --------------------------------------------------------------------- */
 applySettings();
 updateAuthUI();
 applyBusinessUI();
-if (isLoggedIn()) {
+if (readResetLink()) {
+  showPage("Reset");
+} else if (isLoggedIn()) {
   loadBusinesses().then(function () { showPage("Dashboard"); });
 } else {
   showPage("Home");

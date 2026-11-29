@@ -17,6 +17,7 @@ function publicUser(doc, result) {
   result.id = doc._id.toString();
   delete result._id;
   delete result.password;
+  delete result.passwordChangedAt;
   delete result.__v;
   return result;
 }
@@ -38,7 +39,10 @@ const userSchema = new mongoose.Schema({
       },
       message: "Password must contain 12 to 128 characters and must not be a precomputed hash"
     }
-  }
+  },
+  // Set every time the password changes. Login tokens issued before this are rejected,
+  // so changing / resetting a password logs out every other device.
+  passwordChangedAt: { type: Date, select: false }
 }, {
   timestamps: true,
   strict: "throw",
@@ -50,6 +54,7 @@ userSchema.pre("save", async function () {
   // Also enforce validation if a caller tries save({ validateBeforeSave: false }).
   await this.validate();
   if (!this.isModified("password")) return;
+  if (!this.isNew) this.passwordChangedAt = new Date();
   const salt = randomBytes(16).toString("hex");
   const key = await deriveKey(this.password, salt, 64, options);
   this.password = `scrypt$131072$8$1$${salt}$${key.toString("hex")}`;

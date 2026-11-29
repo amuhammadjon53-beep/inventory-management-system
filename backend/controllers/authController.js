@@ -1,6 +1,21 @@
 
+const crypto = require("node:crypto");
 const User = require("../models/User");
+const PasswordReset = require("../models/PasswordReset");
+const { sendEmail } = require("../utils/mailer");
 const jwt = require("jsonwebtoken");
+
+// How long a login lasts. Change with JWT_EXPIRES_IN in .env (e.g. "12h", "7d", "30d").
+const TOKEN_LIFETIME = process.env.JWT_EXPIRES_IN || "7d";
+const RESET_MINUTES = 30;
+
+function createToken(user) {
+    return jwt.sign({ sub: user._id.toString() }, process.env.JWT_SECRET, { expiresIn: TOKEN_LIFETIME });
+}
+
+function hashToken(token) {
+    return crypto.createHash("sha256").update(token).digest("hex");
+}
 
 // REGISTER a new user
 async function register(req, res) {
@@ -29,11 +44,7 @@ async function register(req, res) {
 
 
 
-        const token = jwt.sign(
-            { sub: user._id.toString() },
-            process.env.JWT_SECRET,
-            { expiresIn: "1h" }
-        );
+        const token = createToken(user);
 
         return res.status(201).json({
             success: true,
@@ -96,11 +107,7 @@ async function login(req, res) {
             });
         }
 
-        const token = jwt.sign(
-            { sub: user._id.toString() },
-            process.env.JWT_SECRET,
-            { expiresIn: "1h" }
-        );
+        const token = createToken(user);
 
         return res.status(200).json({
             success: true,
@@ -188,7 +195,8 @@ async function changePassword(req, res) {
         user.password = newPassword; // hashed by the pre("save") hook
         await user.save();
 
-        return res.status(200).json({ success: true, message: "Password changed.", data: null });
+        // Changing the password logs out every other device, so give this one a fresh token.
+        return res.status(200).json({ success: true, message: "Password changed.", token: createToken(user), data: null });
     } catch (error) {
         if (error.name === "ValidationError" || error instanceof TypeError) {
             return res.status(400).json({ success: false, message: error.message, data: null });
@@ -198,4 +206,83 @@ async function changePassword(req, res) {
     }
 }
 
-module.exports = { register, login, getMe, updateMe, changePassword };
+// POST forgot password: email a one-time reset link.
+// Always answers the same way, so nobody can find out which emails have accounts.
+async function forgotPassword(req, res) {
+    const answer = { success: true, message: "If an account exists for this email, a reset link has been sent.", data: null };
+    try {
+        const email = typeof (req.body && req.body.email) === "string" ? req.body.email.trim().toLowerCase() : "";
+        if (!email) {
+            return res.status(400).json({ success: false, message: "Please enter your email.", data: null });
+        }
+        const user = await User.findOne({ email });
+        if (!user) {
+            return res.status(200).json(answer);
+        }
+
+        await PasswordReset.deleteMany({ user: user._id, usedAt: null });
+        const token = crypto.randomBytes(32).toString("hex");
+        await PasswordReset.create({
+            user: user._id,
+            tokenHash: hashToken(token),
+            expiresAt: new Date(Date.now() + RESET_MINUTES * 60 * 1000)
+        });
+
+        const appUrl = (process.env.APP_URL || `${req.protocol}://${req.get("host")}`).replace(/\/$/, "");
+        const link = `${appUrl}/?reset=${token}`;
+        await sendEmail({
+            to: user.email,
+            subject: "Reset your StockWise password",
+            text: `Hi ${user.name},\n\nSomeone asked to reset the password for your StockWise account.\n` +
+                `Open this link within ${RESET_MINUTES} minutes to choose a new password:\n\n${link}\n\n` +
+                "If it was not you, ignore this email. Your password stays the same.",
+            html: `<p>Hi ${escapeHtml(user.name)},</p><p>Someone asked to reset the password for your StockWise account.</p>` +
+                `<p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#6d28d9;color:#fff;border-radius:10px;text-decoration:none">Choose a new password</a></p>` +
+                `<p>The link works for ${RESET_MINUTES} minutes. If it was not you, ignore this email.</p>`
+        });
+
+        return res.status(200).json(answer);
+    } catch (error) {
+        console.error("Forgot password error:", error.message);
+        return res.status(500).json({ success: false, message: "Could not send the reset email. Try again later.", data: null });
+    }
+}
+
+// POST reset password with the token from the email.  Body: { token, password }
+async function resetPassword(req, res) {
+    try {
+        const { token, password } = req.body || {};
+        if (typeof token !== "string" || typeof password !== "string") {
+            return res.status(400).json({ success: false, message: "Token and new password are required.", data: null });
+        }
+        const reset = await PasswordReset.findOne({ tokenHash: hashToken(token), usedAt: null, expiresAt: { $gt: new Date() } });
+        if (!reset) {
+            return res.status(400).json({ success: false, message: "This reset link is invalid or has expired. Ask for a new one.", data: null });
+        }
+        const user = await User.findById(reset.user).select("+password");
+        if (!user) {
+            return res.status(400).json({ success: false, message: "This reset link is invalid or has expired.", data: null });
+        }
+
+        user.password = password; // validated (12+ characters) and hashed on save
+        await user.save();
+
+        reset.usedAt = new Date();
+        await reset.save();
+        await PasswordReset.deleteMany({ user: user._id, usedAt: null });
+
+        return res.status(200).json({ success: true, message: "Password changed. You can log in now.", data: null });
+    } catch (error) {
+        if (error.name === "ValidationError" || error instanceof TypeError) {
+            return res.status(400).json({ success: false, message: error.message, data: null });
+        }
+        console.error("Reset password error:", error.message);
+        return res.status(500).json({ success: false, message: "Could not reset the password.", data: null });
+    }
+}
+
+function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+module.exports = { register, login, getMe, updateMe, changePassword, forgotPassword, resetPassword };
