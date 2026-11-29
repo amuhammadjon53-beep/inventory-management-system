@@ -8,6 +8,7 @@ Last updated: Phase 2.
 | Photos & stock | `feature/photos-and-stock-movements` | Product photos, stock in / out / adjust with history, Activity page, delete + undo, SKU and description |
 | Redesign | `feature/redesign` | Dark glass design, dashboard charts, low-stock bell, grid view, profile page |
 | 1 | `feature/businesses` | Businesses with private data, roles (owner / admin / manager / staff), invitations, business switcher, currency |
+| Location | `feature/product-location` | Optional product location (e.g. "Shelf A3"), with suggestions, a location filter, search, and location in the table, grid, details and CSV |
 | 2 | `feature/security-deploy` | Login and reset rate limits, security headers and CSP, 7-day sessions that end on password change, forgot / reset password by email, website served by the backend (auto API address), health check, backup / restore scripts, `render.yaml` and `DEPLOY.md` |
 
 ## Next

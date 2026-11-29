@@ -1185,11 +1185,14 @@ body.no-animations .reveal { opacity: 1; transform: none; }
       </div>
 
       <div class="toolbar glass">
-        <div class="input-wrap search"><i data-lucide="search"></i><input type="text" id="searchInput" placeholder="Search name, SKU, category or ID…  (press /)" oninput="showItems()"></div>
+        <div class="input-wrap search"><i data-lucide="search"></i><input type="text" id="searchInput" placeholder="Search name, SKU, location or category…  (press /)" oninput="showItems()"></div>
         <div class="input-wrap"><i data-lucide="tag"></i>
           <select id="categoryFilter" onchange="showItems()" aria-label="Filter by category">
             <option value="">All categories</option><option>General</option><option>Electronics</option><option>Clothing</option><option>Supplies</option><option>Food and Drink</option><option>Other</option>
           </select>
+        </div>
+        <div class="input-wrap"><i data-lucide="map-pin"></i>
+          <select id="locationFilter" onchange="showItems()" aria-label="Filter by location"><option value="">All locations</option></select>
         </div>
         <div class="input-wrap"><i data-lucide="gauge"></i>
           <select id="statusFilter" onchange="showItems()" aria-label="Filter by stock status">
@@ -1521,6 +1524,7 @@ body.no-animations .reveal { opacity: 1; transform: none; }
       <div class="form-grid">
         <label class="field">Product name<div class="input-wrap"><i data-lucide="tag"></i><input type="text" id="nameInput" maxlength="100"></div></label>
         <label class="field">SKU / code <span class="hint">Optional, e.g. EL-001</span><div class="input-wrap"><i data-lucide="scan-barcode"></i><input type="text" id="skuInput" maxlength="40" style="text-transform:uppercase"></div></label>
+        <label class="field">Location <span class="hint">Optional. Where it is kept, e.g. Shelf A3 or Warehouse 2</span><div class="input-wrap"><i data-lucide="map-pin"></i><input type="text" id="locationInput" maxlength="60" list="locationOptions" autocomplete="off"></div><datalist id="locationOptions"></datalist></label>
         <label class="field">Category<div class="input-wrap"><i data-lucide="layers"></i>
           <select id="categoryInput"><option value="">Choose a category</option><option>General</option><option>Electronics</option><option>Clothing</option><option>Supplies</option><option>Food and Drink</option><option>Other</option></select></div></label>
         <label class="field">Price per item (<span class="currencyLabel">₸</span>) <span class="hint">Up to two decimals, e.g. 1500.50</span><div class="input-wrap"><i data-lucide="banknote"></i><input type="text" id="priceInput" inputmode="decimal" oninput="onlyPrice(this)"></div></label>
@@ -1972,9 +1976,12 @@ function filteredItems() {
   const search = document.getElementById("searchInput").value.toLowerCase().trim();
   const categoryChoice = document.getElementById("categoryFilter").value;
   const statusChoice = document.getElementById("statusFilter").value;
+  const locationChoice = document.getElementById("locationFilter").value;
 
   const list = items.filter(function (item) {
-    const text = (item.name + " " + categoryOf(item) + " " + item.id + " " + (item.sku || "")).toLowerCase();
+    const text = (item.name + " " + categoryOf(item) + " " + item.id + " " + (item.sku || "") + " " + (item.location || "")).toLowerCase();
+    if (locationChoice === "__none" && item.location) return false;
+    if (locationChoice && locationChoice !== "__none" && item.location !== locationChoice) return false;
     const status = getStatus(item);
     const passesStatus = statusChoice === "" || status === statusChoice || (statusChoice === "attention" && status !== "in");
     return text.includes(search) && (categoryChoice === "" || item.category === categoryChoice) && passesStatus;
@@ -1991,6 +1998,32 @@ function filteredItems() {
   };
   if (sorters[choice]) list.sort(sorters[choice]);
   return list;
+}
+
+// "EL-001 · 📍 Shelf A3" under the product name
+function skuLine(item) {
+  const parts = [];
+  if (item.sku) parts.push(escapeHtml(item.sku));
+  if (item.location) parts.push("📍 " + escapeHtml(item.location));
+  return parts.length ? "<span class='sku'>" + parts.join(" · ") + "</span>" : "";
+}
+
+// Fill the location filter and the suggestions in the form from the locations already used.
+function refreshLocations() {
+  const seen = {};
+  items.forEach(function (item) { if (item.location) seen[item.location] = (seen[item.location] || 0) + 1; });
+  const names = Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); });
+  const select = document.getElementById("locationFilter");
+  const current = select.value;
+  let html = "<option value=''>All locations</option>";
+  names.forEach(function (name) { html += "<option value='" + escapeHtml(name).replace(/'/g, "&#39;") + "'>" + escapeHtml(name) + " (" + seen[name] + ")</option>"; });
+  if (names.length) html += "<option value='__none'>No location</option>";
+  select.innerHTML = html;
+  select.value = names.indexOf(current) !== -1 || current === "__none" ? current : "";
+  select.parentElement.style.display = names.length ? "" : "none";
+  document.getElementById("locationOptions").innerHTML = names.map(function (name) {
+    return "<option value='" + escapeHtml(name).replace(/'/g, "&#39;") + "'></option>";
+  }).join("");
 }
 
 function qtyBar(item) {
@@ -2010,6 +2043,7 @@ function rowActions(id) {
 }
 
 function showItems() {
+  refreshLocations();
   const list = filteredItems();
   const grid = settings.view === "grid";
 
@@ -2026,12 +2060,12 @@ function showItems() {
         : "<span class='initial gradient-text'>" + escapeHtml(initials(item.name)) + "</span>";
       gridHtml += "<div class='product-card glass glow-hover' style='animation-delay:" + delay + "s' onclick=\"showDetails('" + id + "')\">";
       gridHtml += "<div class='product-photo'>" + photo + statusBadge(item) + "<div class='product-hover-actions'>" + rowActions(id) + "</div></div>";
-      gridHtml += "<div class='product-body'><div><h3>" + escapeHtml(item.name) + "</h3><span class='sku'>" + escapeHtml(item.sku || categoryOf(item)) + "</span></div>";
+      gridHtml += "<div class='product-body'><div><h3>" + escapeHtml(item.name) + "</h3><span class='sku'>" + escapeHtml([item.sku || categoryOf(item), item.location ? "📍 " + item.location : ""].filter(Boolean).join(" · ")) + "</span></div>";
       gridHtml += "<div class='product-meta'><div><div class='muted small'>In stock</div><b class='mono'>" + item.quantity + "</b>" + qtyBar(item) + "</div><div class='product-price'>" + formatMoney(item.price) + "</div></div></div>";
       gridHtml += "</div>";
     } else {
       tableHtml += "<tr class='row-" + getStatus(item) + "' style='animation-delay:" + delay + "s' onclick=\"showDetails('" + id + "')\">";
-      tableHtml += "<td><div class='name-cell'>" + thumbHtml(item) + "<div><b>" + escapeHtml(item.name) + "</b>" + (item.sku ? "<span class='sku'>" + escapeHtml(item.sku) + "</span>" : "") + "</div></div></td>";
+      tableHtml += "<td><div class='name-cell'>" + thumbHtml(item) + "<div><b>" + escapeHtml(item.name) + "</b>" + skuLine(item) + "</div></div></td>";
       tableHtml += "<td><span class='chip'>" + escapeHtml(categoryOf(item)) + "</span></td>";
       tableHtml += "<td><b class='mono'>" + item.quantity + "</b>" + qtyBar(item) + "</td>";
       tableHtml += "<td>" + statusBadge(item) + "</td>";
@@ -2082,6 +2116,7 @@ function clearFilters() {
   document.getElementById("searchInput").value = "";
   document.getElementById("categoryFilter").value = "";
   document.getElementById("statusFilter").value = "";
+  document.getElementById("locationFilter").value = "";
   showItems();
 }
 
@@ -2114,6 +2149,7 @@ function showDetails(id) {
   html += "<div><dt>Price</dt><dd class='mono'>" + formatMoney(item.price) + "</dd></div>";
   html += "<div><dt>Total value</dt><dd class='mono'>" + formatMoney(item.quantity * item.price) + "</dd></div>";
   html += "<div><dt>SKU / code</dt><dd>" + escapeHtml(item.sku || "-") + "</dd></div>";
+  html += "<div><dt>Location</dt><dd>" + (item.location ? "📍 " + escapeHtml(item.location) : "-") + "</dd></div>";
   html += "<div><dt>Updated</dt><dd>" + (item.updatedAt ? timeAgo(item.updatedAt) : "-") + "</dd></div>";
   html += "<div style='grid-column:1/-1'><dt>ID</dt><dd class='muted small' style='font-weight:500'>" + escapeHtml(item.id) + "</dd></div>";
   document.getElementById("detailsList").innerHTML = html;
@@ -2224,6 +2260,7 @@ function showFormError(messages) {
 }
 
 function openModal() {
+  if (isSaving) return; // a save is still running
   if (!isLoggedIn()) {
     showPage("Login");
     return;
@@ -2239,7 +2276,7 @@ function openModal() {
   editId = null;
   document.getElementById("modalTitle").textContent = "Add item";
   document.getElementById("saveText").textContent = "Save item";
-  for (const field of ["nameInput", "categoryInput", "priceInput", "quantityInput", "lowInput", "skuInput", "descriptionInput"]) {
+  for (const field of ["nameInput", "categoryInput", "priceInput", "quantityInput", "lowInput", "skuInput", "locationInput", "descriptionInput"]) {
     document.getElementById(field).value = "";
   }
   resetPhotoPicker(null);
@@ -2262,6 +2299,7 @@ function editItem(id) {
   document.getElementById("quantityInput").value = item.quantity;
   document.getElementById("lowInput").value = lowStockOf(item);
   document.getElementById("skuInput").value = item.sku || "";
+  document.getElementById("locationInput").value = item.location || "";
   document.getElementById("descriptionInput").value = item.description || "";
   resetPhotoPicker(item.hasImage && isSafeImage(item.thumbnail) ? item.thumbnail : null);
 }
@@ -2308,6 +2346,7 @@ async function saveItem(event) {
     quantity: Number(quantityText),
     lowStock: Number(lowText),
     sku: document.getElementById("skuInput").value.trim(),
+    location: document.getElementById("locationInput").value.trim(),
     description: document.getElementById("descriptionInput").value.trim()
   };
 
@@ -2993,9 +3032,9 @@ function exportCsv() {
     showToast("There is nothing to export yet", "error");
     return;
   }
-  let csv = "id,sku,name,category,quantity,price,lowStock,description\n";
+  let csv = "id,sku,name,category,location,quantity,price,lowStock,description\n";
   items.forEach(function (item) {
-    csv += [item.id, item.sku || "", item.name, categoryOf(item), item.quantity, item.price, lowStockOf(item), item.description || ""].map(quoteCsv).join(",") + "\n";
+    csv += [item.id, item.sku || "", item.name, categoryOf(item), item.location || "", item.quantity, item.price, lowStockOf(item), item.description || ""].map(quoteCsv).join(",") + "\n";
   });
   downloadCsv("stockwise-inventory.csv", csv);
   showToast("Inventory exported", "success");

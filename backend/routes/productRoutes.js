@@ -12,7 +12,7 @@ const router = express.Router();
 router.use(authMiddleware, requireBusiness);
 
 // Fields the client is allowed to send when creating / editing a product.
-const EDITABLE_FIELDS = ["name", "category", "price", "quantity", "lowStock", "sku", "description"];
+const EDITABLE_FIELDS = ["name", "category", "price", "quantity", "lowStock", "sku", "description", "location"];
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
