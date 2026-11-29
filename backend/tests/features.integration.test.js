@@ -31,13 +31,19 @@ test("Photos, stock movements and delete/restore", {
     const email = `features-test-${randomUUID()}@example.com`;
     let token;
     let productId;
-    const auth = () => ({ Authorization: `Bearer ${token}` });
+    let businessId;
+    const auth = () => ({ Authorization: `Bearer ${token}`, "X-Business-Id": businessId });
 
     try {
         const registered = await request(app).post("/api/auth/register")
             .send({ name: "Feature Tester", email, password: "TestPassword123!" });
         assert.equal(registered.status, 201);
         token = registered.body.token;
+
+        const business = await request(app).post("/api/businesses")
+            .set({ Authorization: `Bearer ${token}` }).send({ name: "Feature Test Shop" });
+        assert.equal(business.status, 201);
+        businessId = business.body.data.id;
 
         await t.test("Create product records initial stock", async () => {
             const response = await request(app).post("/api/products").set(auth())
@@ -195,6 +201,12 @@ test("Photos, stock movements and delete/restore", {
             assert.equal(response.status, 404);
         });
     } finally {
+        if (businessId) {
+            const Business = require("../models/Business");
+            const Membership = require("../models/Membership");
+            await Membership.deleteMany({ business: businessId });
+            await Business.deleteOne({ _id: businessId });
+        }
         if (productId) {
             await StockMovement.deleteMany({ product: productId });
             await ProductImage.deleteMany({ product: productId });

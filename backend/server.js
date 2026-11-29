@@ -10,6 +10,8 @@ const PORT = 3000;
 
 const productRoutes = require("./routes/productRoutes");
 const movementRoutes = require("./routes/movementRoutes");
+const businessRoutes = require("./routes/businessRoutes");
+const invitationRoutes = require("./routes/invitationRoutes");
 const authRoutes = require("./routes/authRoutes");
 
 app.use(cors());
@@ -22,6 +24,8 @@ app.get("/", (req, res) => {
 
 app.use("/api/products", productRoutes);
 app.use("/api/movements", movementRoutes);
+app.use("/api/businesses", businessRoutes);
+app.use("/api/invitations", invitationRoutes);
 app.use("/api/auth", authRoutes);
 
 // A request body that is too big (for example a huge photo) or is not valid JSON.

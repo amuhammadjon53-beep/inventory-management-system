@@ -1,15 +1,16 @@
 const express = require("express");
 const StockMovement = require("../models/StockMovement");
 const authMiddleware = require("../middleware/authMiddleware");
+const { requireBusiness } = require("../middleware/businessMiddleware");
 
 const router = express.Router();
-router.use(authMiddleware);
+router.use(authMiddleware, requireBusiness);
 
-// GET recent stock movements for the whole inventory (Activity page)
+// GET recent stock movements for this business (Activity page)
 // Query: ?type=IN|OUT|ADJUST&limit=50
 router.get("/", async (req, res) => {
     try {
-        const filter = {};
+        const filter = { business: req.businessId };
         if (req.query.type) {
             if (!StockMovement.MOVEMENT_TYPES.includes(req.query.type)) {
                 return res.status(400).json({
