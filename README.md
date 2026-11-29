@@ -20,7 +20,8 @@ Small businesses may rely on manual records or spreadsheets to track their inven
 - Inventory dashboard
 - Add, view, update, and delete products (with undo)
 - Product photos
-- Search and filter products (name, SKU, category, stock level)
+- Search and filter products (name, SKU, location, category, stock level)
+- Product location (shelf / warehouse) with suggestions and a location filter
 - Track stock coming in and going out (stock in / out / adjust)
 - Stock activity history with CSV export
 - Low-stock alerts
@@ -102,6 +103,7 @@ See `docs/photos-and-stock-movements.md` for request and response examples.
   "quantity": 10,
   "lowStock": 5,
   "sku": "EL-001",
+  "location": "Shelf A3",
   "description": "Optional notes",
   "hasImage": true,
   "thumbnail": "data:image/jpeg;base64,...",

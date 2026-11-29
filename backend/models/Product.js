@@ -69,6 +69,12 @@ const productSchema = new mongoose.Schema({
     trim: true,
     maxlength: 500
   },
+  // Where the product is kept, e.g. "Shelf A3" or "Warehouse 2".
+  location: {
+    type: String,
+    trim: true,
+    maxlength: 60
+  },
   // Small preview image (data URL, max ~50 KB) shown in the inventory table.
   // The full-size photo is stored separately in the ProductImage collection.
   thumbnail: {

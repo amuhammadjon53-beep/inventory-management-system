@@ -47,9 +47,10 @@ test("Photos, stock movements and delete/restore", {
 
         await t.test("Create product records initial stock", async () => {
             const response = await request(app).post("/api/products").set(auth())
-                .send({ name: `Tissue ${randomUUID()}`, category: "Supplies", price: 1500.5, quantity: 10, lowStock: 3, sku: "mim-001", description: "Box of 10" });
+                .send({ name: `Tissue ${randomUUID()}`, category: "Supplies", price: 1500.5, quantity: 10, lowStock: 3, sku: "mim-001", description: "Box of 10", location: "  Shelf A3 " });
             assert.equal(response.status, 201);
             assert.equal(response.body.data.sku, "MIM-001");
+            assert.equal(response.body.data.location, "Shelf A3");
             assert.equal(response.body.data.hasImage, false);
             productId = response.body.data.id;
 
