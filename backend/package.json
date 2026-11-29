@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
-    "test": "node -r dotenv/config --test"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node -r dotenv/config --test",
+    "backup": "node -r dotenv/config scripts/backup.js",
+    "restore": "node -r dotenv/config scripts/restore.js",
+    "migrate:businesses": "node -r dotenv/config scripts/migrate-to-businesses.js"
   },
   "keywords": [],
   "author": "",
@@ -18,5 +23,8 @@
   },
   "devDependencies": {
     "supertest": "^7.3.2"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

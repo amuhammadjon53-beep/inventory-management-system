@@ -26,6 +26,8 @@ Small businesses may rely on manual records or spreadsheets to track their inven
 - Low-stock alerts
 - Reports with CSV export
 - Protected features for authorized users
+- Forgot / reset password by email, login rate limits, security headers
+- One server for API + website, ready to deploy (see `DEPLOY.md`), backup and restore scripts
 - Businesses with their own private inventory, team members, roles (owner / admin / manager / staff) and email invitations
 - Live dashboard with 7-day stock chart, stock health ring and category values
 - Low-stock notification bell
@@ -67,7 +69,10 @@ All product and movement endpoints need `Authorization: Bearer <token>` **and** 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/auth/register` | Create an account (password 12–128 characters) |
-| POST | `/api/auth/login` | Log in and receive a token |
+| POST | `/api/auth/login` | Log in and receive a token (lasts 7 days, rate limited) |
+| POST | `/api/auth/forgot-password` | Email a password reset link |
+| POST | `/api/auth/reset-password` | Set a new password with the link's token |
+| GET | `/api/health` | Server and database status |
 | GET | `/api/auth/me` | Get your profile |
 | PUT | `/api/auth/me` | Update your name / email |
 | PUT | `/api/auth/password` | Change password (needs current password) |
@@ -148,9 +153,10 @@ npm install
 node server.js
 ```
 
-The server will run at:
+The server will run at **http://localhost:3000**. Open that address in the browser to use the website.
+(Opening `Frontend/InventoryManagement.html` directly also works and talks to `localhost:3000`.)
 
-`http://localhost:3000`
+Copy `backend/.env.example` to `backend/.env` and fill it in first.
 
 ### 4. Test the API
 
@@ -184,3 +190,5 @@ The frontend communicates with the backend using JavaScript `fetch()` requests.
 - Stock in / out / adjust with a full movement history and an Activity page.
 - SKU and description fields; category and stock-level filters.
 - Redesigned frontend (dark glass theme, animations, dashboard charts, notification bell, grid view, profile page).
+
+See `docs/ROADMAP.md` for what is done and what comes next, and `DEPLOY.md` for putting the app online.

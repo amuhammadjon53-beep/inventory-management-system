@@ -189,6 +189,12 @@ test("Photos, stock movements and delete/restore", {
             response = await request(app).put("/api/auth/password").set(auth())
                 .send({ currentPassword: "TestPassword123!", newPassword: "AnotherPassword456!" });
             assert.equal(response.status, 200);
+            const oldToken = token;
+            token = response.body.token; // a password change gives this device a fresh token
+
+            // The old token (other devices) no longer works.
+            response = await request(app).get("/api/auth/me").set({ Authorization: `Bearer ${oldToken}` });
+            assert.equal(response.status, 401);
 
             response = await request(app).post("/api/auth/login").send({ email, password: "AnotherPassword456!" });
             assert.equal(response.status, 200);
