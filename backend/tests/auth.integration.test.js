@@ -102,14 +102,22 @@ test("Authentication API integration tests", async (t) => {
             assert.equal(response.body.success, false);
         });
 
-        await t.test("Allow access with a valid token", async () => {
+                await t.test("Allow access with a valid token", async () => {
+            // A valid token can list the user's businesses.
             const response = await request(app)
-                .get("/api/products")
+                .get("/api/businesses")
                 .set("Authorization", `Bearer ${token}`);
 
             assert.equal(response.status, 200);
             assert.equal(response.body.success, true);
             assert.ok(Array.isArray(response.body.data));
+
+            // Inventory data also needs to know which business (X-Business-Id).
+            const products = await request(app)
+                .get("/api/products")
+                .set("Authorization", `Bearer ${token}`);
+
+            assert.equal(products.status, 400);
         });
 
     } finally {
